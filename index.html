@@ -5381,6 +5381,9 @@ setTimeout(poll, 1500);
 .sr-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .sr-cat{flex:none;padding:8px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:800}
 .sr-cat[aria-current="true"]{background:var(--star);color:#2a1a00}
+.rm-split{display:grid;gap:12px}
+@media (min-width:900px) and (orientation:landscape){.rm-split{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}.rm-r{max-height:calc(100vh - 190px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}.rm-l .sr-room{width:100%;max-width:calc((100vh - 200px)*4/3)}}
+.rm-r{display:flex;flex-direction:column;gap:10px}
 .sr-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:56px;align-items:center}
 .sr-tools button{min-width:56px;height:52px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);font-size:1.4rem;padding:0 10px}
 .sr-sw{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -5400,6 +5403,55 @@ setTimeout(poll, 1500);
 .hb-add{border:3px dashed #0004;border-radius:12px;aspect-ratio:4/3;font-size:2rem;color:#0007;font-weight:800;background:#fff5}
 .hb-door{grid-column:2/4;justify-self:center;width:60px;height:70px;background:#8d5524;border-radius:30px 30px 0 0;margin-top:4px}
 .hb-ground{height:16px;background:#52b788;border-radius:8px;margin-top:-2px}
+.ds-wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.2fr);gap:16px;align-items:start}
+@media (max-width:820px){.ds-wrap{grid-template-columns:1fr}}
+.ds-stage{position:relative;border-radius:26px;overflow:hidden;border:3px solid #fff3;aspect-ratio:3/4;max-height:64vh;margin:0 auto;width:100%;display:grid;place-items:center}
+.ds-stage svg{height:96%;width:auto;display:block}
+.ds-theme{position:absolute;left:10px;top:10px;background:#fff;color:#2a1a5e;border-radius:14px;padding:4px 12px;font-family:var(--display);font-weight:800;font-size:1.15rem}
+.ds-theme small{display:block;font-family:var(--body);font-size:.85rem;opacity:.8}
+.ds-slots{display:flex;gap:8px;flex-wrap:wrap}
+.ds-slot{flex:1;min-width:90px;padding:10px;border-radius:16px;background:var(--panel);border:2px solid var(--line);font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ds-slot .e{font-size:1.8rem;min-height:2.1rem}
+.ds-slot[aria-current="true"]{border-color:var(--star);background:#ffd44722}
+.ds-slot.bad{border-color:var(--bad);animation:srshake .35s}
+.ds-opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:6px 0}
+.ds-opt{width:84px;height:84px;border-radius:20px;background:var(--panel2);border:3px solid var(--line);font-size:3rem;display:grid;place-items:center}
+.ds-opt.on{border-color:var(--star);background:#ffd44733;transform:scale(1.06)}
+.ds-judges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ds-j{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:2.6rem;animation:srpop .5s ease-out backwards}
+.ds-j b{font-family:var(--display);font-size:1.5rem;background:#fff;color:#2a1a5e;border-radius:10px;padding:0 12px;min-width:48px;text-align:center}
+.ds-tip{background:var(--panel);border:2px solid var(--bad);border-radius:16px;padding:10px 14px;font-weight:700;text-align:center}
+.cn-full{position:fixed;inset:0;z-index:40;background:var(--space);display:flex;flex-direction:column;padding:8px max(8px,env(safe-area-inset-left,0px)) 8px}
+.cn-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.cn-bar>b{font-family:var(--display);font-size:1.3rem}
+.cn-full .cn-pal button{width:clamp(54px,7vw,76px);height:clamp(54px,7vw,76px);font-size:clamp(1.5rem,3vw,2.1rem)}
+.cn-stage{flex:1;min-height:0;display:grid;place-items:center;touch-action:none;margin-top:6px}
+.cn-stage svg{max-width:100%;max-height:100%;width:auto!important;height:auto!important;aspect-ratio:4/3;background:#fff;border-radius:18px;box-shadow:0 8px 30px #0006}
+.cn-thumb{width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff}
+.cn-pics{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important}
+.sr-pic{display:block;border:.6cqw solid #c68b59;border-radius:.6cqw;background:#fff;pointer-events:none}
+.tl-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800}
+.tl-hint{font-size:1.2rem}
+.tl-got{display:flex;gap:6px}
+.tl-got i,.tl-slots i{font-style:normal;width:46px;height:54px;border-radius:12px;background:var(--panel2);border:2px dashed var(--line);display:grid;place-items:center;font-family:var(--display);font-size:1.8rem;font-weight:900}
+.tl-got i.on,.tl-slots i.on{background:var(--star);color:#2a1a00;border-style:solid}
+.tl-h{font-size:1.5rem}
+.tl-c{display:block;margin:0 auto;width:min(100%,520px);height:min(64vh,640px);border-radius:22px;background:linear-gradient(180deg,#120b38,#24186b);border:2px solid var(--line);touch-action:none}
+.tl-slots{display:flex;gap:8px;justify-content:center}
+.tl-l{width:72px;height:72px;border-radius:18px;background:var(--star);color:#2a1a00;font-family:var(--display);font-size:2.4rem;font-weight:900}
+.tl-l.used{opacity:.25}
+.tl-shake{animation:srshake .35s}
+.mm-grid{display:grid;gap:10px;width:100%;margin:0 auto}
+.mm-c{aspect-ratio:1;border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:3px solid var(--line);font-size:clamp(1.6rem,5vw,3rem);display:grid;place-items:center;color:var(--star)}
+.mm-c.up{background:#fff;color:#2a1a5e}
+.mm-c.ok{border-color:var(--mint);opacity:.75}
+.mm-c .w{font-family:var(--display);font-weight:900;font-size:clamp(.9rem,2.4vw,1.4rem)}
+.pt-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px;border-radius:22px;background:var(--panel)}
+.pt-i{font-size:clamp(2rem,6vw,3.4rem);min-width:1.3em;text-align:center}
+.pt-i.num,.pt-o.num{font-family:var(--display);font-weight:900}
+.pt-i.q{color:var(--star);border:3px dashed var(--star);border-radius:16px;padding:0 10px}
+.pt-o{min-width:96px;height:96px;border-radius:22px;background:var(--panel2);border:3px solid var(--line);font-size:3rem;padding:0 10px}
+.pt-o.bad{opacity:.3;border-color:var(--bad)}
 /* color by number */
 .cn-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
 .cn-grid{display:grid;gap:2px;touch-action:none;background:#0003;padding:4px;border-radius:14px;width:min(100%,62vh)}
@@ -5428,6 +5480,10 @@ const CAP = 10;            /* stars per day from games, so learning stays the ma
 const PACKCOST = 15;
 const PACKS = [
  {id:"home",  n:"Home",    ar:"البيت",   it:"🛏️ 🛋️ 🪑 🚪 🖼️ 🪴 🕰️ 💡 📚 🧸 🛁 🪞 🧺 🎹 📺 🖥️ 🍽️ 🧳"},
+ {id:"living",n:"Living", ar:"الليفنج",  it:"🛋️ 📺 🖼️ 🪴 🕯️ 🪔 ☎️ 📻 🎹 🪕 🏺 🪩 🕰️ 🪟 🎏 🎐 🧸 📚"},
+ {id:"bath",  n:"Bathroom",ar:"الحمام",  it:"🛁 🚿 🚽 🪞 🧴 🧼 🪥 🧻 🧽 🫧 🦆 🪣 🧺 🪒"},
+ {id:"kitchen",n:"Kitchen",ar:"المطبخ",  it:"🍳 🫖 ☕ 🍽️ 🥣 🧂 🍞 🧊 🥛 🍶 🫙 🧁 🍎 🧃 🪑 🧹"},
+ {id:"kids",  n:"Toy room",ar:"أوضة اللعب",it:"🧸 🪆 🪀 🧩 🎨 🖍️ 📚 🎠 🪁 🚂 🚗 🦕 🤖 🎲 ⚽ 🏀 🛝"},
  {id:"space", n:"Space",   ar:"الفضاء",  it:"⭐ 🌟 🌙 🪐 ☀️ 🚀 🛸 👽 🛰️ ☄️ 🌍 🔭 👩‍🚀 🌌 ✨"},
  {id:"animals",n:"Animals",ar:"حيوانات", it:"🐱 🐶 🐰 🦊 🐼 🐨 🦁 🐯 🐸 🐵 🐧 🦉 🐢 🐠 🐬 🦋 🐞 🐝"},
  {id:"food",  n:"Food",    ar:"أكل",     it:"🍰 🧁 🍩 🍪 🍓 🍎 🍌 🍉 🍕 🍔 🍟 🍦 🧃 🥛 🍫 🍭"},
@@ -5441,7 +5497,7 @@ const NM = {"🛏️":["Bed","سرير"],"🛋️":["Sofa","كنبة"],"🪑":["
  "🐱":["Cat","قطة"],"🐶":["Dog","كلب"],"🐰":["Bunny","أرنب"],"🦊":["Fox","تعلب"],"🐼":["Panda","باندا"],"🐨":["Koala","كوالا"],"🦁":["Lion","أسد"],"🐯":["Tiger","نمر"],"🐸":["Frog","ضفدع"],"🐵":["Monkey","قرد"],"🐧":["Penguin","بطريق"],"🦉":["Owl","بومة"],"🐢":["Turtle","سلحفاة"],"🐠":["Fish","سمكة"],"🐬":["Dolphin","دولفين"],"🦋":["Butterfly","فراشة"],"🐞":["Ladybug","دعسوقة"],"🐝":["Bee","نحلة"],
  "🍰":["Cake","كيكة"],"🧁":["Cupcake","كب كيك"],"🍩":["Donut","دونات"],"🍪":["Cookie","بسكوتة"],"🍓":["Strawberry","فراولة"],"🍎":["Apple","تفاحة"],"🍌":["Banana","موزة"],"🍉":["Watermelon","بطيخ"],"🍕":["Pizza","بيتزا"],"🍦":["Ice cream","آيس كريم"],"🧃":["Juice","عصير"],"🥛":["Milk","لبن"],"🍭":["Lollipop","مصاصة"],
  "🌳":["Tree","شجرة"],"🌷":["Tulip","توليب"],"🌻":["Sunflower","عباد الشمس"],"🌹":["Rose","وردة"],"🍄":["Mushroom","مشروم"],"🌵":["Cactus","صبار"],"🌈":["Rainbow","قوس قزح"],"☁️":["Cloud","سحابة"],
- "🎈":["Balloon","بالونة"],"🎁":["Gift","هدية"],"🎀":["Bow","فيونكة"],"⚽":["Ball","كورة"],"🪁":["Kite","طيارة ورق"],"🎨":["Paint","ألوان"],"🧩":["Puzzle","بازل"],"🎠":["Carousel","مراجيح"]};
+ "🎈":["Balloon","بالونة"],"🎁":["Gift","هدية"],"🎀":["Bow","فيونكة"],"⚽":["Ball","كورة"],"🪁":["Kite","طيارة ورق"],"🎨":["Paint","ألوان"],"🧩":["Puzzle","بازل"],"🎠":["Carousel","مراجيح"],"🪟":["Window","شباك"],"🕯️":["Candle","شمعة"],"🪔":["Lamp","قنديل"],"☎️":["Phone","تليفون"],"📻":["Radio","راديو"],"🪕":["Guitar","جيتار"],"🏺":["Vase","فازة"],"🚿":["Shower","دش"],"🚽":["Toilet","تواليت"],"🧴":["Lotion","كريم"],"🧼":["Soap","صابونة"],"🪥":["Toothbrush","فرشة سنان"],"🧻":["Tissue","مناديل"],"🦆":["Duck","بطة"],"🍳":["Pan","طاسة"],"🫖":["Teapot","براد شاي"],"☕":["Cup","فنجان"],"🍞":["Bread","عيش"],"🍽️":["Plate","طبق"],"⛱️":["Umbrella","شمسية"],"🩴":["Flip-flops","شبشب"],"🏰":["Castle","قلعة"],"💎":["Diamond","ألماظة"],"👑":["Crown","تاج"],"🦄":["Unicorn","يونيكورن"],"🚂":["Train","قطر"],"🤖":["Robot","روبوت"],"🎲":["Dice","زهر"],"🦕":["Dino","ديناصور"],"🚗":["Car","عربية"]};
 const SCENES = [
  {th:"bedroom", n:"Bedroom",  pool:"🛏️ 🧸 🪑 🖼️ 🪴 🕰️ 💡 📚 🎀 🎈 🪞 🎁"},
  {th:"space",   n:"Space room",pool:"🚀 🪐 🌙 ⭐ 👽 🛸 ☄️ 🛰️ 🌍 🔭 👩‍🚀 ☀️"},
@@ -5456,11 +5512,26 @@ const THEMES = {
  garden: {n:"Garden",ar:"جنينة",wall:"#a8e6ff",floor:"#6ccf6c"},
  pool:   {n:"Pool",ar:"حمام سباحة",wall:"#caf0f8",floor:"#48cae4"},
  castle: {n:"Princess room",ar:"أوضة أميرة",wall:"#e0c3fc",floor:"#b8a1d9"},
- living: {n:"Living room",ar:"ليفنج",wall:"#ffe5b4",floor:"#a47148"}
+ living: {n:"Living room",ar:"ليفنج",wall:"#ffe5b4",floor:"#a47148"},
+ bathroom:{n:"Bathroom",ar:"حمام",wall:"#bde0fe",floor:"#f1faee"},
+ kids:   {n:"Toy room",ar:"أوضة لعب",wall:"#caffbf",floor:"#ffafcc"}
 };
 const WALLS = ["#ffc8dd","#e0c3fc","#bde0fe","#caffbf","#fff3b0","#ffd6a5","#ffffff","#1b1450","#2b2d42","#ff8fab"];
 const FLOORS= ["#c98b5a","#a47148","#d9d9e3","#6ccf6c","#48cae4","#b8a1d9","#ffafcc","#4a3d9a","#f1faee"];
 const MAXROOMS = 16;
+/* shadow spots for each kind of room: [emoji, x%, y%, size] */
+const RSH = {
+ bedroom:[["🛏️",30,72,24],["🪑",72,76,14],["🖼️",24,28,12],["💡",50,20,9],["🧸",86,80,10],["🪴",90,60,12],["🕰️",44,34,9]],
+ living: [["🛋️",32,72,24],["📺",70,60,16],["🖼️",32,28,12],["🪴",90,70,14],["🕰️",54,24,9],["🪔",10,76,10],["🎹",72,82,12]],
+ kitchen:[["🪑",24,78,16],["🪑",74,78,16],["🍳",32,52,10],["🫖",46,52,10],["☕",58,54,8],["🍞",70,52,10],["🕰️",50,22,10],["🧺",90,80,12]],
+ space:  [["🚀",24,58,24],["🪐",34,22,14],["🌙",52,18,10],["🛸",84,46,14],["👽",60,78,14],["🔭",88,74,14]],
+ garden: [["🌳",18,56,28],["🌷",40,80,10],["🌻",56,76,14],["🦋",58,30,10],["🐰",76,82,12],["🍄",90,80,10],["☁️",36,18,14]],
+ pool:   [["⛱️",84,58,22],["🐬",32,80,16],["🐠",56,86,10],["🦆",70,76,10],["☀️",20,20,14],["🩴",14,70,9]],
+ castle: [["👑",50,20,12],["🦄",30,72,22],["🏰",76,56,24],["💎",14,80,10],["🪞",18,38,14],["🕯️",56,40,9]],
+ bathroom:[["🛁",30,74,26],["🚿",16,36,14],["🚽",72,76,16],["🪞",58,30,14],["🧴",86,60,9],["🧻",88,80,9],["🧼",46,56,8]],
+ kids:   [["🧸",22,76,16],["🚂",50,80,14],["🎨",28,32,12],["🤖",78,74,16],["🪁",70,24,14],["🧩",90,84,10],["🎲",40,86,9]]
+};
+const rshNew = th => (RSH[th]||RSH.bedroom).map(([e,x,y,s])=>({e,x,y,s,done:false}));
 const WALLY = "🖼️ 🕰️ 💡 🪞 📺 ⭐ 🌟 🌙 🪐 ☀️ 🛸 🛰️ ☄️ 🌍 🌌 ✨ 🦋 🐝 🦉 🌈 ☁️ 🎈 🪁 🎀 💖 👑 🔮 🧚‍♀️ 🫧 🎊 🎆 🎉".split(" ");
 
 const g = () => { const x = S.games ||= {};
@@ -5468,8 +5539,8 @@ const g = () => { const x = S.games ||= {};
   x.b ||= {type:"house", rooms:[newRoom("bedroom"),newRoom("living"),newRoom("kitchen"),newRoom("space")]};
   if(x.day!==today()){ x.day=today(); x.dayStars=0; x.paid={}; }
   return x; };
-function newRoom(th){ const t=THEMES[th]||THEMES.bedroom; return {id:Math.random().toString(36).slice(2,8), th, wall:t.wall, floor:t.floor, st:[]}; }
-const nm = e => NM[e] || ["Sticker","ستيكر"];
+function newRoom(th){ const t=THEMES[th]||THEMES.bedroom; return {id:Math.random().toString(36).slice(2,8), th, wall:t.wall, floor:t.floor, st:[], sh:rshNew(th)}; }
+const nm = e => NM[e] || (e&&e.startsWith("pic:") ? ["My painting","لوحتي"] : ["Sticker","ستيكر"]);
 const kidName = () => (S.child && S.child.name) || "Star";
 const rnd = n => Math.floor(Math.random()*n);
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
@@ -5492,10 +5563,10 @@ function head(title, ar, back){ const x=g();
 
 const BLD = [
  {k:"house",  e:"🏠", n:"My Big House", ar:"بيتي الكبير", x:18, y:62},
- {k:"shadow", e:"🧸", n:"Sticker Room", ar:"أوضة الستيكرز", x:43, y:56},
- {k:"color",  e:"🎨", n:"Color by Number", ar:"تلوين بالأرقام", x:68, y:62},
- {k:"go:dress", e:"👗", n:"Dress up", ar:"لبس", x:88, y:56},
- {k:"go:explore", e:"🚀", n:"Galaxy", ar:"المجرة", x:84, y:24}
+ {k:"color",  e:"🎨", n:"Color by Number", ar:"تلوين بالأرقام", x:40, y:56},
+ {k:"tiles",  e:"🎹", n:"Letter Tiles", ar:"بلاطات الحروف", x:62, y:62},
+ {k:"memo",   e:"🧠", n:"Memory Cards", ar:"كروت الذاكرة", x:84, y:56},
+ {k:"pat",    e:"🧩", n:"What comes next?", ar:"إيه اللي بعده؟", x:80, y:26}
 ];
 function vTown(){ const x=g();
   if(GM.gems===undefined){ GM.gems=[...Array(5)].map(()=>({x:8+rnd(84), y:66+rnd(26)})); }
@@ -5511,8 +5582,10 @@ function vTown(){ const x=g();
   </div>
   <div class="gm-tiles">
    <button class="gm-tile" data-gm="enter" data-k="house"><span class="e">${x.b.type==="hotel"?"🏨":"🏠"}</span><div><b>My Big ${x.b.type==="hotel"?"Hotel":"House"}</b><span>${x.b.rooms.length} rooms to decorate</span></div></button>
-   <button class="gm-tile" data-gm="enter" data-k="shadow"><span class="e">🧸</span><div><b>Sticker Room</b><span>Put each sticker on its shadow · Level ${x.lvl.shadow}</span></div></button>
-   <button class="gm-tile" data-gm="enter" data-k="color"><span class="e">🎨</span><div><b>Color by Number</b><span>${PICS.filter(p=>(x.cn[p.id]||{}).done).length} of ${PICS.length} pictures done</span></div></button>
+   <button class="gm-tile" data-gm="enter" data-k="color"><span class="e">🎨</span><div><b>Color by Number</b><span>${SC.filter(sc=>csState(sc).done).length} of ${SC.length} big pictures</span></div></button>
+   <button class="gm-tile" data-gm="enter" data-k="tiles"><span class="e">🎹</span><div><b>Letter Tiles</b><span>Tap fast, catch letters, make a word · Level ${x.lvl.tiles||1}</span></div></button>
+   <button class="gm-tile" data-gm="enter" data-k="memo"><span class="e">🧠</span><div><b>Memory Cards</b><span>Find the pairs · Level ${x.lvl.memo||1}</span></div></button>
+   <button class="gm-tile" data-gm="enter" data-k="pat"><span class="e">🧩</span><div><b>What comes next?</b><span>Think and find the pattern · Level ${x.lvl.pat||1}</span></div></button>
   </div></div>`; }
 
 function startTown(){ const town=$("#gmTown"); if(!town) return; const me=$("#gmMe");
@@ -5542,12 +5615,18 @@ function enter(k){
   if(k==="shadow") return shadowStart();
   if(k==="house"){ GM={scr:"house", me:GM.me, gems:GM.gems}; return render(); }
   if(k==="color"){ GM={scr:"cpick", me:GM.me, gems:GM.gems}; return render(); }
+  if(k==="dress") return dressStart();
+  if(k==="tiles") return tilesStart();
+  if(k==="memo") return memoStart();
+  if(k==="pat") return patStart();
 }
 
 /* ---------- room drawing ---------- */
 function roomHTML(rm, inner, id){ const t=THEMES[rm.th]||THEMES.bedroom;
   return `<div class="sr-room th-${rm.th}" ${id?`id="${id}"`:""} style="--wall:${rm.wall||t.wall};--floor:${rm.floor||t.floor}"><div class="win"></div><div class="fl"></div>${inner}</div>`; }
-const stHTML = (s,i,sel) => `<div class="sr-st${sel?" sel":""}" data-si="${i}" style="left:${s.x}%;top:${s.y}%;font-size:${s.s}cqw;--r:${s.r||0}deg;--f:${s.f||1};z-index:${i+2}">${s.e}</div>`;
+const picOf = e => e && e.startsWith("pic:") ? SC.find(sc=>sc.id===e.slice(4)) : null;
+const stInner = (e,w) => { const sc=picOf(e); return sc ? `<img class="sr-pic" src="${artURL(sc)}" alt="${sc.n}" style="width:${w}">` : e; };
+const stHTML = (s,i,sel) => `<div class="sr-st${sel?" sel":""}" data-si="${i}" style="left:${s.x}%;top:${s.y}%;font-size:${s.s}cqw;--r:${s.r||0}deg;--f:${s.f||1};z-index:${i+2}">${stInner(s.e, (s.s*1.5)+"cqw")}</div>`;
 
 /* ---------- Sticker Room: shadows ---------- */
 function shadowStart(){ const x=g(), L=x.lvl.shadow, sc=SCENES[(L-1)%SCENES.length];
@@ -5590,56 +5669,314 @@ function vHouse(){ const x=g(), B=x.b, hotel=B.type==="hotel";
   <p class="hint" style="text-align:center">${B.rooms.length} of ${MAXROOMS} rooms. Tap ＋ to build a new room. اضغطي ＋ عشان تبني أوضة جديدة.</p></div>`; }
 function vAddRoom(){ return `<div class="gm-wrap">${head("Which room?", "عايزة أوضة إيه؟", "house")}
   <div class="gm-tiles">${Object.entries(THEMES).map(([k,t])=>`<button class="gm-tile" data-gm="newroom" data-th="${k}" style="padding:10px"><div style="width:120px;flex:none">${roomHTML({th:k,wall:t.wall,floor:t.floor},"")}</div><div><b>${t.n}</b><span dir="rtl">${t.ar}</span></div></button>`).join("")}</div></div>`; }
-function curRm(){ return g().b.rooms[GM.ri]; }
+function curRm(){ const rm=g().b.rooms[GM.ri]; if(rm && !rm.sh) rm.sh=rshNew(rm.th); return rm; }
+const shLeft = rm => (rm.sh||[]).filter(z=>!z.done);
+function roomShadowFit(rm, e, x, y){ let best=-1, bd=1e9; (rm.sh||[]).forEach((z,i)=>{ if(z.done||z.e!==e) return; const d=Math.hypot(z.x-x,(z.y-y)*.75); if(d<bd){bd=d;best=i;} });
+  if(best<0 || bd>Math.max(9, rm.sh[best].s*.8)) return null; const z=rm.sh[best]; z.done=true; return z; }
+function roomShadowDone(rm){ sfx.ok(); if(!shLeft(rm).length){ const x=g(); let r={got:0,ns:[]}; if(!x.paid["sh"+rm.id]){ x.paid["sh"+rm.id]=1; r=award(2); }
+  setTimeout(()=>win({title:"All shadows filled! Room complete!", ar:"كل الضلال اتملت! الأوضة كملت", perfect:true, r, again:"roomback", next:"🏠 Back to my room"}), 700); } }
 function vRoom(){ const x=g(), rm=curRm(); if(!rm){ GM.scr="house"; return vHouse(); }
-  const pk=PACKS.find(p=>p.id===GM.cat)||PACKS[0], locked=pk.cost&&!x.packs[pk.id];
+  const left=shLeft(rm); if(!GM.cat) GM.cat=left.length?"shadows":"home"; if(GM.cat==="shadows"&&!left.length) GM.cat="home";
+  const SHPK={id:"shadows", n:"Shadows", ar:"الضلال", items:[...new Set(left.map(z=>z.e))]};
+  const arts=SC.filter(sc=>csState(sc).done).map(sc=>"pic:"+sc.id); const PNPK={id:"paint", n:"My paintings", ar:"لوحاتي", items:arts};
+  if(GM.cat==="paint"&&!arts.length) GM.cat="home";
+  const pk=GM.cat==="shadows"?SHPK:GM.cat==="paint"?PNPK:(PACKS.find(p=>p.id===GM.cat)||PACKS[0]), locked=pk.cost&&!x.packs[pk.id];
   const sel=GM.sel!=null && rm.st[GM.sel];
   return `<div class="gm-wrap">${head(`${THEMES[rm.th]?.n||"Room"} ${GM.ri+1}`, "اسحبي الستيكرز جوه الأوضة، وحركيهم زي ما تحبي", "house")}
-  ${roomHTML(rm, rm.st.map((s,i)=>stHTML(s,i,i===GM.sel)).join(""), "srRoom")}
-  <div class="sr-tools">${sel?`<button data-gm="tool" data-t="small" aria-label="Smaller">➖</button><button data-gm="tool" data-t="big" aria-label="Bigger">➕</button><button data-gm="tool" data-t="rot" aria-label="Turn">↻</button><button data-gm="tool" data-t="flip" aria-label="Flip">⇋</button><button data-gm="tool" data-t="front" aria-label="To the front">⬆️</button><button data-gm="tool" data-t="dup" aria-label="Copy">📄</button><button data-gm="tool" data-t="del" aria-label="Remove">🗑️</button>`
+  ${left.length?`<p class="hint" style="text-align:center;font-size:1.05rem">Put each thing on its shadow ✨ ${rm.sh.length-left.length}/${rm.sh.length} · حطي كل حاجة على ضلها</p>`:""}
+  <div class="rm-split"><div class="rm-l">${roomHTML(rm, left.map(z=>`<div class="sr-sh" style="left:${z.x}%;top:${z.y}%;font-size:${z.s}cqw;z-index:1;pointer-events:none">${z.e}</div>`).join("")+rm.st.map((s,i)=>stHTML(s,i,i===GM.sel)).join(""), "srRoom")}</div>
+  <div class="rm-r"><div class="sr-tools">${sel?`<button data-gm="tool" data-t="small" aria-label="Smaller">➖</button><button data-gm="tool" data-t="big" aria-label="Bigger">➕</button><button data-gm="tool" data-t="rot" aria-label="Turn">↻</button><button data-gm="tool" data-t="flip" aria-label="Flip">⇋</button><button data-gm="tool" data-t="front" aria-label="To the front">⬆️</button><button data-gm="tool" data-t="dup" aria-label="Copy">📄</button><button data-gm="tool" data-t="del" aria-label="Remove">🗑️</button>`
    :`<span class="hint">Tap a sticker in the room to move, turn or make it bigger. دوسي على ستيكر عشان تكبريه أو تلفيه.</span>`}</div>
-  <div class="sr-cats">${PACKS.map(p=>`<button class="sr-cat" data-gm="cat" data-c="${p.id}" aria-current="${p.id===pk.id}">${p.items[0]} ${p.n}${p.cost&&!x.packs[p.id]?" 🔒":""}</button>`).join("")}</div>
+  <div class="sr-cats">${arts.length?`<button class="sr-cat" data-gm="cat" data-c="paint" aria-current="${GM.cat==="paint"}">🖼️ My paintings</button>`:""}${left.length?`<button class="sr-cat" data-gm="cat" data-c="shadows" aria-current="${GM.cat==="shadows"}">✨ Shadows</button>`:""}${PACKS.map(p=>`<button class="sr-cat" data-gm="cat" data-c="${p.id}" aria-current="${p.id===pk.id}">${p.items[0]} ${p.n}${p.cost&&!x.packs[p.id]?" 🔒":""}</button>`).join("")}</div>
   ${locked?`<div class="card" style="align-items:center;text-align:center"><div style="font-size:2.4rem">${pk.items.slice(0,6).join(" ")}</div><b>${pk.n} stickers · ${pk.ar}</b><button class="btn" data-gm="buypack" data-c="${pk.id}">Open for ★ ${pk.cost}</button><span class="hint">You have ★ ${wallet()}. Learn to earn more stars! اتعلمي عشان تكسبي نجوم.</span></div>`
-   :`<div class="sr-tray" id="srTray">${pk.items.map(e=>`<button class="sr-ti" data-tray="${e}" aria-label="${nm(e)[0]}">${e}</button>`).join("")}</div>`}
+   :`<div class="sr-tray" id="srTray">${pk.items.length?pk.items.map(e=>`<button class="sr-ti" data-tray="${e}" aria-label="${nm(e)[0]}">${stInner(e,"56px")}</button>`).join(""):`<span class="hint">Finish a big picture in Color by Number and it shows up here! خلّصي صورة في التلوين وهتظهر هنا</span>`}</div>`}
   <details class="card"><summary style="font-weight:800;cursor:pointer">🎨 Wall and floor colors · ألوان الحيطة والأرض</summary>
    <div class="sr-sw"><b style="min-width:60px">Wall</b>${WALLS.map(c=>`<button data-gm="wall" data-c="${c}" class="${rm.wall===c?"on":""}" style="background:${c}" aria-label="Wall color"></button>`).join("")}</div>
    <div class="sr-sw"><b style="min-width:60px">Floor</b>${FLOORS.map(c=>`<button data-gm="floor" data-c="${c}" class="${rm.floor===c?"on":""}" style="background:${c}" aria-label="Floor color"></button>`).join("")}</div>
-   <div class="row"><button class="btn sm alt" data-gm="delroom">${GM.delAsk?"Tap again to remove this room":"🗑️ Remove this room"}</button></div></details>
-  <div class="row"><button class="btn" data-gm="roomdone">✅ Done! خلصت</button></div></div>`; }
-function addSticker(e, x, y){ const rm=curRm(); if(!rm) return; if(rm.st.length>=60){ sfx.no(); return toast("This room is full! الأوضة مليانة"); }
+   <div class="row">${left.length?"":`<button class="btn sm alt" data-gm="newsh">✨ New shadows · ضلال جديدة</button>`}<button class="btn sm alt" data-gm="delroom">${GM.delAsk?"Tap again to remove this room":"🗑️ Remove this room"}</button></div></details>
+  <div class="row"><button class="btn" data-gm="roomdone">✅ Done! خلصت</button></div></div></div></div>`; }
+function addSticker(e, x, y, drop){ const rm=curRm(); if(!rm) return; if(rm.st.length>=60){ sfx.no(); return toast("This room is full! الأوضة مليانة"); }
+  const z = drop ? roomShadowFit(rm, e, x, y) : null;
+  if(z){ rm.st.push({e, x:z.x, y:z.y, s:z.s, r:0, f:1}); GM.sel=null; save(); render(); wordPop(z); return roomShadowDone(rm); }
   rm.st.push({e, x:Math.max(4,Math.min(96,x)), y:Math.max(4,Math.min(96,y)), s:14, r:0, f:1}); GM.sel=rm.st.length-1; sfx.tap(); save(); render(); }
+function wordPop(t){ const room=$("#srRoom"); if(!room) return; const w=document.createElement("div"); w.className="sr-word"; w.style.left=t.x+"%"; w.style.top=t.y+"%"; w.innerHTML=`${nm(t.e)[0]} · <span dir="rtl">${nm(t.e)[1]}</span>`; room.appendChild(w); setTimeout(()=>w.remove(),1700); }
 
-/* ---------- Color by Number ---------- */
-function cnState(p){ const x=g(); return x.cn[p.id] ||= {f:"", done:false}; }
-function miniHTML(p, st){ const w=p.g[0].length, f=st.f; let k=0;
-  return `<div class="mini" style="grid-template-columns:repeat(${w},1fr)">${p.g.join("").split("").map(ch=>{ const i=k++; const on=ch!=="."&&f[i]==="1"; return `<i style="background:${ch==="."?"transparent":on?p.c[+ch-1]:"#ffffff22"}"></i>`; }).join("")}</div>`; }
-function vCPick(){ return `<div class="gm-wrap">${head("🎨 Color by Number", "اختاري صورة ولوّنيها بالأرقام", "town")}
-  <div class="cn-pics">${PICS.map((p,i)=>{ const st=cnState(p); return `<button class="cn-pk" data-gm="pic" data-i="${i}">${miniHTML(p,st)}<b>${p.n} ${st.done?"✅":""}</b><span class="hint" dir="rtl">${p.ar}</span></button>`; }).join("")}</div></div>`; }
-function vColor(){ const p=PICS[GM.pi], st=cnState(p), w=p.g[0].length, cells=p.g.join("");
-  if(st.f.length!==cells.length) st.f="0".repeat(cells.length);
-  const left=c=>{ let n=0; for(let i=0;i<cells.length;i++) if(cells[i]===String(c)&&st.f[i]!=="1") n++; return n; };
-  return `<div class="gm-wrap">${head(`🎨 ${p.n}`, `${p.ar} — اختاري رقم ولوّني كل المربعات اللي فيها نفس الرقم`, "cpick")}
-  <div class="cn-wrap"><div class="cn-pal">${p.c.map((c,i)=>`<button data-gm="num" data-n="${i+1}" class="${GM.num===i+1?"on":""}${left(i+1)?"":" fin"}" style="background:${c}">${i+1}</button>`).join("")}</div>
-  <div class="cn-grid" id="cnGrid" style="grid-template-columns:repeat(${w},1fr)">${cells.split("").map((ch,i)=>ch==="."?`<span class="cn-c bl"></span>`:st.f[i]==="1"?`<span class="cn-c ok" style="background:${p.c[+ch-1]}">${ch}</span>`:`<span class="cn-c${GM.num===+ch?" hl":""}" data-ci="${i}">${ch}</span>`).join("")}</div>
-  <p class="hint">Tap or slide your finger over the squares. المسي أو اسحبي صباعك على المربعات.</p></div></div>`; }
-function paintCell(el){ const p=PICS[GM.pi], st=cnState(p), i=+el.dataset.ci, ch=p.g.join("")[i];
+/* ---------- Color by Number: big full-screen scenes ---------- */
+/* shape: [type, ...args]  c=circle(cx,cy,r) e=ellipse(cx,cy,rx,ry) r=rect(x,y,w,h) p=polygon("x,y x,y") d=path(d)
+   region: {n: color number, s:[shapes], l:[labelX,labelY], f:font size}. det: details drawn on top (not colored by her). */
+const SC = [
+ {id:"zoo", n:"Zoo", ar:"جنينة الحيوانات", c:["#8fd3ff","#ffd447","#ffffff","#5cc46a","#f2d79b","#a9b3c1","#f4a62a","#c8651b","#8d5524"],
+  r:[
+   {n:1, s:[["r",0,0,400,190]], l:[150,110]},
+   {n:2, s:[["c",345,48,28]], l:[345,48]},
+   {n:3, s:[["e",95,45,42,16],["e",125,35,24,14]], l:[95,48]},
+   {n:3, s:[["e",220,30,32,12]], l:[220,31], f:16},
+   {n:4, s:[["r",0,190,400,110]], l:[40,285]},
+   {n:5, s:[["p","150,300 250,300 222,190 178,190"]], l:[200,270]},
+   {n:9, s:[["r",18,118,20,82]], l:[28,170], f:16},
+   {n:4, s:[["c",28,100,36]], l:[28,98]},
+   {n:6, s:[["e",108,222,48,30],["c",158,200,25],["e",138,196,14,22],["r",72,236,14,34],["r",122,236,14,34],["p","172,208 186,250 174,253 162,214"]], l:[104,224]},
+   {n:7, s:[["e",282,222,36,20],["p","296,212 314,212 330,118 316,114"],["e",330,110,18,11],["r",254,232,10,44],["r",298,232,10,44]], l:[280,226]},
+   {n:8, s:[["c",368,258,28]], l:[368,236], f:15},
+   {n:2, s:[["c",368,260,16]], l:[368,262], f:16}
+  ],
+  det:`<circle cx="165" cy="194" r="3" fill="#222"/><circle cx="336" cy="107" r="2.5" fill="#222"/><circle cx="276" cy="214" r="5" fill="#a0521a"/><circle cx="292" cy="228" r="4" fill="#a0521a"/><circle cx="306" cy="160" r="4" fill="#a0521a"/><circle cx="362" cy="256" r="2.5" fill="#222"/><circle cx="374" cy="256" r="2.5" fill="#222"/><path d="M364 266 Q368 270 372 266" stroke="#222" stroke-width="2" fill="none"/>`},
+ {id:"sea", n:"Under the sea", ar:"تحت البحر", c:["#4cc9f0","#f7d08a","#ff9f1c","#ff8fab","#2a9d8f","#e0f7ff","#e63946","#ffd447","#8d99ae"],
+  r:[
+   {n:1, s:[["r",0,0,400,240]], l:[200,200]},
+   {n:2, s:[["d","M0 232 Q100 210 200 234 T400 226 L400 300 L0 300Z"]], l:[40,285]},
+   {n:3, s:[["e",112,100,42,25],["p","72,100 44,78 44,122"]], l:[112,102]},
+   {n:4, s:[["e",282,70,32,19],["p","312,70 336,54 336,86"]], l:[280,72]},
+   {n:3, s:[["e",250,158,26,15],["p","274,158 294,146 294,170"]], l:[248,160], f:18},
+   {n:5, s:[["d","M30 272 Q12 222 34 176 Q52 222 44 272Z"]], l:[34,236], f:18},
+   {n:5, s:[["d","M360 272 Q342 214 366 168 Q384 222 374 272Z"]], l:[366,232], f:18},
+   {n:6, s:[["c",160,48,11],["c",176,26,7],["c",322,128,10]], l:[160,49], f:14},
+   {n:7, s:[["e",200,262,28,16],["c",164,246,9],["c",236,246,9]], l:[200,264], f:18},
+   {n:8, s:[["p","320,242 327,258 344,259 331,270 335,287 320,278 305,287 309,270 296,259 313,258"]], l:[320,266], f:16},
+   {n:9, s:[["e",96,274,40,18]], l:[96,276]}
+  ],
+  det:`<circle cx="134" cy="94" r="4" fill="#222"/><circle cx="262" cy="66" r="3.5" fill="#222"/><circle cx="234" cy="154" r="3" fill="#222"/><circle cx="192" cy="256" r="3" fill="#222"/><circle cx="208" cy="256" r="3" fill="#222"/>`},
+ {id:"farm", n:"Farm", ar:"مزرعة", c:["#8fd3ff","#ffd447","#e63946","#8d5524","#5cc46a","#ffffff","#ff9ebb","#e9c46a","#2d6a4f"],
+  r:[
+   {n:1, s:[["r",0,0,400,180]], l:[150,110]},
+   {n:2, s:[["c",60,50,28]], l:[60,52]},
+   {n:6, s:[["e",180,44,36,14]], l:[180,46], f:16},
+   {n:5, s:[["r",0,180,400,120]], l:[370,290]},
+   {n:3, s:[["r",232,110,120,100]], l:[256,150]},
+   {n:4, s:[["p","222,112 292,58 362,112"]], l:[292,96]},
+   {n:6, s:[["r",278,158,30,52]], l:[293,186], f:16},
+   {n:8, s:[["r",0,200,200,8],["r",0,222,200,8],["r",20,190,8,46],["r",90,190,8,46],["r",160,190,8,46]], l:[56,216], f:14},
+   {n:6, s:[["e",108,258,44,24],["c",158,242,17],["r",80,272,10,24],["r",124,272,10,24]], l:[104,260]},
+   {n:7, s:[["e",312,262,32,20],["c",346,252,15],["r",292,276,8,18],["r",322,276,8,18]], l:[310,264], f:18},
+   {n:9, s:[["c",382,140,22]], l:[382,142], f:16}
+  ],
+  det:`<circle cx="96" cy="250" r="8" fill="#222"/><circle cx="122" cy="264" r="6" fill="#222"/><circle cx="162" cy="238" r="2.5" fill="#222"/><ellipse cx="356" cy="256" rx="6" ry="4" fill="#e07a9b"/><circle cx="344" cy="246" r="2.2" fill="#222"/><path d="M252 118 L332 198 M332 118 L252 198" stroke="#fff" stroke-width="4"/>`},
+ {id:"space", n:"Space trip", ar:"رحلة فضاء", c:["#1b1450","#9b5de5","#ffd447","#e9ecef","#4cc9f0","#ff9f1c","#fff3b0","#80ed99","#ff8fab"],
+  r:[
+   {n:1, s:[["r",0,0,400,300]], l:[120,240]},
+   {n:2, s:[["c",300,92,44]], l:[300,80]},
+   {n:3, s:[["d","M225 92 a75 16 0 1 0 150 0 a75 16 0 1 0 -150 0Z M252 92 a48 8 0 1 1 96 0 a48 8 0 1 1 -96 0Z"]], l:[236,104], f:14},
+   {n:7, s:[["c",70,62,30]], l:[70,64]},
+   {n:4, s:[["p","172,258 172,150 196,104 220,150 220,258"],["p","172,218 146,262 172,254"],["p","220,218 246,262 220,254"]], l:[196,232]},
+   {n:5, s:[["c",196,176,15]], l:[196,178], f:16},
+   {n:6, s:[["p","176,260 196,296 216,260"]], l:[196,272], f:14},
+   {n:3, s:[["p","40,170 45,182 58,182 48,190 52,203 40,195 28,203 32,190 22,182 35,182"],["p","120,28 124,37 134,37 126,43 129,53 120,47 111,53 114,43 106,37 116,37"]], l:[40,188], f:12},
+   {n:8, s:[["c",334,246,24],["r",318,262,32,22]], l:[334,250], f:18},
+   {n:9, s:[["c",360,186,10],["c",108,120,8]], l:[360,187], f:12}
+  ],
+  det:`<line x1="326" y1="224" x2="318" y2="206" stroke="#80ed99" stroke-width="3"/><line x1="342" y1="224" x2="350" y2="206" stroke="#80ed99" stroke-width="3"/><circle cx="326" cy="244" r="4" fill="#222"/><circle cx="342" cy="244" r="4" fill="#222"/><path d="M326 256 Q334 262 342 256" stroke="#222" stroke-width="2" fill="none"/><circle cx="62" cy="56" r="5" fill="#0001"/><circle cx="80" cy="72" r="4" fill="#0001"/>`},
+ {id:"home", n:"My sweet home", ar:"بيتي الحلو", c:["#8fd3ff","#ffd447","#ffd6a5","#e63946","#8d5524","#90e0ef","#5cc46a","#ff8fab","#2d6a4f"],
+  r:[
+   {n:1, s:[["r",0,0,400,200]], l:[340,120]},
+   {n:2, s:[["c",340,48,30]], l:[340,50]},
+   {n:7, s:[["r",0,200,400,100]], l:[360,280]},
+   {n:3, s:[["r",110,120,160,110]], l:[140,200]},
+   {n:4, s:[["p","96,122 190,50 284,122"]], l:[190,104]},
+   {n:5, s:[["r",174,166,34,64]], l:[191,200], f:16},
+   {n:6, s:[["r",124,140,36,30]], l:[142,156], f:16},
+   {n:6, s:[["r",222,140,36,30]], l:[240,156], f:16},
+   {n:5, s:[["r",38,150,14,60]], l:[45,196], f:12},
+   {n:9, s:[["c",45,130,30]], l:[45,130]},
+   {n:8, s:[["c",300,240,10],["c",330,250,10],["c",60,258,10],["c",90,246,10]], l:[300,241], f:12}
+  ],
+  det:`<circle cx="200" cy="200" r="2.5" fill="#222"/><path d="M142 140 V170 M124 155 H160 M240 140 V170 M222 155 H258" stroke="#fff" stroke-width="2"/>`}
+];
+function shp(t){ const [k,...a]=t;
+  if(k==="c") return `<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}"/>`;
+  if(k==="e") return `<ellipse cx="${a[0]}" cy="${a[1]}" rx="${a[2]}" ry="${a[3]}"/>`;
+  if(k==="r") return `<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}"/>`;
+  if(k==="p") return `<polygon points="${a[0]}"/>`;
+  return `<path d="${a[0]}" fill-rule="evenodd"/>`; }
+function csState(sc){ const x=g(); x.cs ||= {}; const st=x.cs[sc.id] ||= {f:"", done:false}; if(st.f.length!==sc.r.length) st.f="0".repeat(sc.r.length); return st; }
+/* full scene svg; mode "play" (numbers, white regions), "art" (her colors only) */
+function sceneSVG(sc, st, mode, num){
+  const body = sc.r.map((rg,i)=>{ const on=st.f[i]==="1"; const fill = on ? sc.c[rg.n-1] : (mode==="art" ? "#ffffff" : (num===rg.n ? "#fff1b8" : "#ffffff"));
+    return `<g data-rg="${i}" fill="${fill}" stroke="#4b3f72" stroke-width="1.2">${rg.s.map(shp).join("")}</g>`; }).join("");
+  const labels = mode==="play" ? sc.r.map((rg,i)=> st.f[i]==="1" ? "" : `<text x="${rg.l[0]}" y="${rg.l[1]}" font-size="${rg.f||22}" font-weight="900" font-family="Nunito,Arial,sans-serif" text-anchor="middle" dominant-baseline="central" fill="${num===rg.n?"#2a1a5e":"#6b6290"}" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">${rg.n}</text>`).join("") : "";
+  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">${body}<g pointer-events="none">${sc.det||""}</g>${labels}</svg>`; }
+const artURL = sc => "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sceneSVG(sc, csState(sc), "art"));
+function vCPick(){ return `<div class="gm-wrap">${head("🎨 Color by Number", "اختاري صورة كبيرة ولوّنيها بالأرقام", "town")}
+  <div class="cn-pics">${SC.map((sc,i)=>{ const st=csState(sc), n=[...st.f].filter(c=>c==="1").length; return `<button class="cn-pk" data-gm="pic" data-i="${i}"><div class="cn-thumb">${sceneSVG(sc,st,"art")}</div><b>${sc.n} ${st.done?"✅":""}</b><span class="hint">${n}/${sc.r.length} · <span dir="rtl">${sc.ar}</span></span></button>`; }).join("")}</div>
+  <p class="hint" style="text-align:center">Finished pictures go to your house! 🖼️ Open a room and find them in "My paintings". الصور اللي تخلّصيها تتعلق في بيتك.</p></div>`; }
+function vColor(){ const sc=SC[GM.pi], st=csState(sc);
+  const left=n=>sc.r.filter((rg,i)=>rg.n===n && st.f[i]!=="1").length;
+  return `<div class="cn-full">
+   <div class="cn-bar"><button class="gm-back" data-gm="cpick">⬅</button><b>${sc.n}</b>
+    <div class="cn-pal">${sc.c.map((c,i)=>`<button data-gm="num" data-n="${i+1}" class="${GM.num===i+1?"on":""}${left(i+1)?"":" fin"}" style="background:${c}">${i+1}</button>`).join("")}</div></div>
+   <div class="cn-stage" id="cnStage">${sceneSVG(sc,st,"play",GM.num)}</div></div>`; }
+function paintRegion(i){ const sc=SC[GM.pi], st=csState(sc), rg=sc.r[i]; if(!rg || st.f[i]==="1") return;
   if(!GM.num){ toast("Pick a number first ☝️ اختاري رقم الأول"); return; }
-  if(+ch!==GM.num){ if(!el.classList.contains("bad")){ el.classList.add("bad"); setTimeout(()=>el.classList.remove("bad"),320); } return; }
-  st.f=st.f.slice(0,i)+"1"+st.f.slice(i+1); el.className="cn-c ok"; el.style.background=p.c[GM.num-1]; delete el.dataset.ci;
-  const cells=p.g.join(""); let restN=0, restAll=0; for(let k=0;k<cells.length;k++){ if(cells[k]!=="."&&st.f[k]!=="1"){ restAll++; if(+cells[k]===GM.num) restN++; } }
-  if(!restN){ sfx.ok(); const b=document.querySelector(`.cn-pal [data-n="${GM.num}"]`); if(b) b.classList.add("fin"); }
-  if(!restAll){ const first=!st.done; st.done=true; save(); setTimeout(()=>{ const r=(first||!g().paid["cn"+p.id])?award(2):{got:0,ns:[]}; g().paid["cn"+p.id]=1; save(); win({title:`${p.n} is ready!`, ar:"الصورة خلصت", perfect:true, r, again:"color-again", next:"Next picture ➜", pic:p}); }, 500); }
-  else if(Math.random()<.15) save();
+  if(rg.n!==GM.num){ sfx.no(); const el=document.querySelector(`#cnStage [data-rg="${i}"]`); if(el){ el.setAttribute("fill","#ffb3b3"); setTimeout(()=>{ if(st.f[i]!=="1") el.setAttribute("fill", "#ffffff"); },350); } return; }
+  st.f=st.f.slice(0,i)+"1"+st.f.slice(i+1); sfx.tap(); save();
+  const stage=$("#cnStage"); if(stage) stage.innerHTML=sceneSVG(sc,st,"play",GM.num);
+  if(!sc.r.some((r2,k)=>r2.n===GM.num && st.f[k]!=="1")){ sfx.ok(); const b=document.querySelector(`.cn-pal [data-n="${GM.num}"]`); if(b) b.classList.add("fin");
+    const nx=sc.r.find((r2,k)=>st.f[k]!=="1"); if(nx){ GM.num=nx.n; document.querySelectorAll(".cn-pal button").forEach(b2=>b2.classList.toggle("on", +b2.dataset.n===GM.num)); if(stage) stage.innerHTML=sceneSVG(sc,st,"play",GM.num); } }
+  if(!st.f.includes("0")){ const first=!st.done; st.done=true; const x=g(); let r={got:0,ns:[]}; if(first||!x.paid["cs"+sc.id]){ x.paid["cs"+sc.id]=1; r=award(3); } save();
+    setTimeout(()=>win({title:`${sc.n} is ready!`, ar:"الصورة خلصت! اتعلقت في بيتك في My paintings", perfect:true, r, again:"hangpic", next:"🖼️ Hang it in my house", scene:sc}), 500); }
 }
+
+/* ---------- Letter Tiles: tap the falling tiles, catch the letters, then build the word ---------- */
+const WORDS = [
+ ["CAT","🐱","قطة"],["DOG","🐶","كلب"],["SUN","☀️","شمس"],["BUS","🚌","أتوبيس"],["HAT","👒","برنيطة"],["PIG","🐷","خنزير"],["BEE","🐝","نحلة"],["EGG","🥚","بيضة"],["BED","🛏️","سرير"],["KEY","🔑","مفتاح"],["FOX","🦊","تعلب"],["CAR","🚗","عربية"],
+ ["STAR","⭐","نجمة"],["FISH","🐟","سمكة"],["CAKE","🍰","كيكة"],["MOON","🌙","قمر"],["BOOK","📚","كتاب"],["DUCK","🦆","بطة"],["FROG","🐸","ضفدع"],["BEAR","🐻","دب"],["TREE","🌳","شجرة"],["LION","🦁","أسد"],["BALL","⚽","كورة"],["SHIP","🚢","مركب"],
+ ["APPLE","🍎","تفاحة"],["HOUSE","🏠","بيت"],["HORSE","🐴","حصان"],["ROBOT","🤖","روبوت"],["TRAIN","🚂","قطر"],["PLANT","🪴","زرعة"],["CLOCK","🕰️","ساعة"],["ZEBRA","🦓","حمار وحشي"],["PIZZA","🍕","بيتزا"],["SNAKE","🐍","تعبان"]
+];
+function tilesStart(){ const x=g(), L=x.lvl.tiles||1; const len=L<=2?3:L<=5?4:5;
+  const pool=WORDS.filter(w=>w[0].length===len); const w=pool[rnd(pool.length)];
+  GM={scr:"tiles", me:GM.me, gems:GM.gems, L, w, got:[], need:w[0].split(""), hearts:3, taps:0, goal:10+L*3, lost:0, phase:"play"}; render(); }
+function vTiles(){ const w=GM.w;
+  return `<div class="gm-wrap">${head(`🎹 Letter Tiles · Level ${GM.L}`, "دوسي على البلاطات بسرعة قبل ما تنزل، ولمّي الحروف الصفرا", "town")}
+   <div class="tl-top"><span class="tl-hint">${w[1]} Find the letters! <span dir="rtl">لمّي الحروف</span></span>
+    <span class="tl-got">${GM.need.map((c,i)=>`<i class="${GM.got.includes(i)?"on":""}">${GM.got.includes(i)?c:"?"}</i>`).join("")}</span>
+    <span class="tl-h" id="tlH">${"❤️".repeat(GM.hearts)}${"🤍".repeat(3-GM.hearts)}</span></div>
+   <canvas id="tlC" class="tl-c" aria-label="Falling tiles: tap them"></canvas></div>`; }
+function tilesRun(){ const c=$("#tlC"); if(!c) return; const dpr=Math.min(2,devicePixelRatio||1), R=c.getBoundingClientRect(); const W=R.width, H=R.height;
+  c.width=W*dpr; c.height=H*dpr; const ctx=c.getContext("2d"); ctx.scale(dpr,dpr);
+  const lanes=4, lw=W/lanes, th=H/4.2; let tiles=[], last=performance.now(), spawnT=0, over=false;
+  const speed = H*(0.22+GM.L*0.035); const gap = Math.max(0.42, 0.95-GM.L*0.05);
+  const missing = () => GM.need.map((ch,i)=>i).filter(i=>!GM.got.includes(i));
+  function spawn(){ const lane=rnd(lanes); const m=missing(); let letter=null;
+    if(m.length && Math.random()<0.38){ const i=m[rnd(m.length)]; if(!tiles.some(t=>t.li===i)) letter=i; }
+    tiles.push({lane, y:-th, li:letter, hit:false}); }
+  function draw(){ ctx.clearRect(0,0,W,H);
+    for(let i=1;i<lanes;i++){ ctx.fillStyle="#ffffff22"; ctx.fillRect(i*lw-1,0,2,H); }
+    ctx.fillStyle="#ff7ac633"; ctx.fillRect(0,H-6,W,6);
+    for(const t of tiles){ if(t.hit) continue; const x=t.lane*lw+4, y=t.y, w=lw-8, h=th-6;
+      const grd=ctx.createLinearGradient(0,y,0,y+h); if(t.li!=null){ grd.addColorStop(0,"#ffe066"); grd.addColorStop(1,"#ffb703"); } else { grd.addColorStop(0,"#3b2a9a"); grd.addColorStop(1,"#1b1450"); }
+      ctx.fillStyle=grd; ctx.beginPath(); ctx.roundRect(x,y,w,h,14); ctx.fill(); ctx.strokeStyle="#ffffff55"; ctx.lineWidth=2; ctx.stroke();
+      if(t.li!=null){ ctx.fillStyle="#2a1a00"; ctx.font=`900 ${Math.min(w,h)*.55}px Nunito,Arial`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(GM.need[t.li], x+w/2, y+h/2+2); }
+      else { ctx.fillStyle="#ffffff88"; ctx.font=`${Math.min(w,h)*.35}px Arial`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("★", x+w/2, y+h/2); } } }
+  function step(t){ if(view.name!=="games"||GM.scr!=="tiles"||GM.phase!=="play"||!document.body.contains(c)) return; const dt=Math.min(.05,(t-last)/1000); last=t;
+    spawnT-=dt; if(spawnT<=0){ spawn(); spawnT=gap*(0.8+Math.random()*0.5); }
+    for(const tl of tiles){ tl.y+=speed*dt; if(!tl.hit && tl.y>H){ tl.hit=true; if(tl.li==null||true){ GM.hearts--; GM.lost++; sfx.no(); const h=$("#tlH"); if(h) h.textContent="❤️".repeat(Math.max(0,GM.hearts))+"🤍".repeat(3-Math.max(0,GM.hearts)); } } }
+    tiles=tiles.filter(tl=>!tl.hit || tl.y<H+th);
+    draw();
+    if(GM.hearts<=0){ over=true; GM.phase="lost"; return render(); }
+    if(!missing().length && GM.taps>=GM.goal){ GM.phase="build"; GM.bag=shuffle(GM.need.map((ch,i)=>({ch,i}))); GM.built=[]; GM.wrong=0; sfx.win(); return render(); }
+    RAF=requestAnimationFrame(step); }
+  c.addEventListener("pointerdown", ev=>{ const r=c.getBoundingClientRect(), px=ev.clientX-r.left, py=ev.clientY-r.top, lane=Math.floor(px/lw);
+    const hit=tiles.filter(t=>!t.hit&&t.lane===lane&&py>=t.y-10&&py<=t.y+th+10).sort((a,b)=>b.y-a.y)[0];
+    if(hit){ hit.hit=true; GM.taps++; if(hit.li!=null){ if(!GM.got.includes(hit.li)) GM.got.push(hit.li); sfx.ok(); const el=document.querySelectorAll(".tl-got i")[hit.li]; if(el){ el.classList.add("on"); el.textContent=GM.need[hit.li]; } } else sfx.tap(); } });
+  stopLoop(); RAF=requestAnimationFrame(step); }
+function vTilesEnd(){ const w=GM.w;
+  if(GM.phase==="lost") return `<div class="sheet"><div style="font-size:4rem">🙈</div><h2>Oops! Too many tiles got away</h2><span class="ar" dir="rtl">البلاطات هربت! جربي تاني</span>
+    <div class="row"><button class="btn" data-gm="tilesagain">Try again 🔁</button><button class="btn alt" data-gm="town">🎮 Town</button></div></div>`;
+  const slots=GM.need.map((c,i)=>`<i class="${GM.built[i]!=null?"on":""}">${GM.built[i]!=null?GM.built[i]:""}</i>`).join("");
+  return `<div class="sheet"><div style="font-size:4.5rem">${w[1]}</div><h2>Make the word!</h2><span class="ar" dir="rtl">رتّبي الحروف وكوّني الكلمة · ${w[2]}</span>
+   <div class="tl-slots">${slots}</div>
+   <div class="row">${GM.bag.map((b,k)=>`<button class="tl-l${b.used?" used":""}" data-gm="tlpick" data-k="${k}" ${b.used?"disabled":""}>${b.ch}</button>`).join("")}</div>
+   <button class="btn sm alt" data-gm="tlclear">↩️ Start the word again</button></div>`; }
+
+/* ---------- Memory Cards ---------- */
+const MEMO = [["🐱","Cat"],["🐶","Dog"],["🦁","Lion"],["🐸","Frog"],["🐼","Panda"],["🦋","Butterfly"],["🍎","Apple"],["🍓","Strawberry"],["⭐","Star"],["🌙","Moon"],["🚀","Rocket"],["🌈","Rainbow"],["🐠","Fish"],["🍰","Cake"]];
+function memoStart(){ const x=g(), L=x.lvl.memo||1, pairs=Math.min(2+L,10), words=L>=4;
+  const pick=shuffle(MEMO).slice(0,pairs); const cards=shuffle(pick.flatMap((m,i)=>[{id:i,e:m[0],t:"e"},{id:i,e:words?m[1]:m[0],t:words?"w":"e"}]));
+  GM={scr:"memo", me:GM.me, gems:GM.gems, L, cards, open:[], done:[], moves:0, lock:false, pairs}; render(); }
+function vMemo(){ const n=GM.cards.length, cols=n<=8?4:n<=12?(innerWidth>innerHeight?6:4):n<=16?(innerWidth>innerHeight?8:4):(innerWidth>innerHeight?7:5), rows=Math.ceil(n/cols);
+  return `<div class="gm-wrap">${head(`🧠 Memory Cards · Level ${GM.L}`, GM.L>=4?"لاقي الصورة مع الكلمة بتاعتها":"افتكري مكان الصور ولاقي كل اتنين زي بعض", "town")}
+   <p class="hint" style="text-align:center;font-size:1.05rem">Pairs: ${GM.done.length/2}/${GM.pairs} · Tries: ${GM.moves}</p>
+   <div class="mm-grid" style="grid-template-columns:repeat(${cols},1fr);max-width:min(980px,calc((100vh - 240px) * ${cols} / ${rows}))">${GM.cards.map((c,i)=>{ const up=GM.open.includes(i)||GM.done.includes(i);
+     return `<button class="mm-c${up?" up":""}${GM.done.includes(i)?" ok":""}" data-gm="mflip" data-i="${i}" aria-label="card">${up?`<span class="${c.t==="w"?"w":""}">${c.e}</span>`:"⭐"}</button>`; }).join("")}</div></div>`; }
+function memoFlip(i){ if(GM.lock||GM.open.includes(i)||GM.done.includes(i)) return; GM.open.push(i); sfx.tap();
+  if(GM.open.length===2){ GM.moves++; const [a,b]=GM.open; if(GM.cards[a].id===GM.cards[b].id){ GM.done.push(a,b); GM.open=[]; sfx.ok();
+      if(GM.done.length===GM.cards.length){ const x=g(), L=GM.L, perfect=GM.moves<=GM.pairs+2; x.lvl.memo=L+1; const r=award(perfect?3:2); return setTimeout(()=>win({title:`Great memory! Level ${L} done`, ar:"ذاكرتك حلوة! خلصتي المستوى", perfect, r, again:"memo", next:`Level ${L+1} ➜`}),500); } }
+    else { GM.lock=true; setTimeout(()=>{ GM.open=[]; GM.lock=false; if(GM.scr==="memo") render(); }, 900); } }
+  render(); }
+
+/* ---------- What comes next? (patterns) ---------- */
+const PSETS=[["🔴","🔵","🟡","🟢","🟣"],["🐱","🐶","🐰","🐸","🐼"],["⭐","🌙","☀️","☁️","🌈"],["🍎","🍌","🍓","🍇","🍊"],["🔺","🟦","⚪","🔶","💚"]];
+function patQ(L){ const set=shuffle(PSETS[rnd(PSETS.length)]);
+  if(L>=4 && Math.random()<.4){ const st=[2,5,10,3][rnd(L>=7?4:3)], a=1+rnd(5); const seq=[0,1,2,3].map(k=>a+st*k); const ans=a+st*4;
+    const opts=shuffle([ans, ans+st, ans-1, ans+1].filter((v,i,ar)=>v>0&&ar.indexOf(v)===i)).slice(0,L>=7?4:3); if(!opts.includes(ans)) opts[0]=ans;
+    return {seq:seq.map(String), ans:String(ans), opts:shuffle(opts.map(String)), num:true}; }
+  const kinds=[[0,1],[0,0,1],[0,1,2],[0,1,1],[0,1,2,3],[0,0,1,1]].slice(0, L<=2?2:L<=4?4:6); const k=kinds[rnd(kinds.length)];
+  const show=Math.max(k.length*2, L<=2?4:6); const seq=[...Array(show)].map((_,i)=>set[k[i%k.length]]); const ans=set[k[show%k.length]];
+  const nOpt=L<=2?3:4; const opts=shuffle([ans, ...shuffle(set.filter(s=>s!==ans)).slice(0,nOpt-1)]);
+  return {seq, ans, opts}; }
+function patStart(){ const x=g(), L=x.lvl.pat||1; GM={scr:"pat", me:GM.me, gems:GM.gems, L, i:0, n:5, miss:0, q:patQ(L), tried:false}; render(); }
+function vPat(){ const q=GM.q;
+  return `<div class="gm-wrap">${head(`🧩 What comes next? · Level ${GM.L}`, "فكّري: إيه اللي ييجي بعد كده؟", "town")}
+   <p class="hint" style="text-align:center;font-size:1.05rem">Question ${GM.i+1} of ${GM.n}</p>
+   <div class="pt-row">${q.seq.map(s=>`<span class="pt-i${q.num?" num":""}">${s}</span>`).join("")}<span class="pt-i q">?</span></div>
+   <div class="row">${q.opts.map(o=>`<button class="pt-o${q.num?" num":""}" data-gm="pans" data-v="${o}">${o}</button>`).join("")}</div></div>`; }
+function patAnswer(v, el){ const q=GM.q; if(v!==q.ans){ GM.miss++; sfx.no(); if(el){ el.classList.add("bad"); el.disabled=true; } return; }
+  sfx.ok(); GM.i++; if(GM.i>=GM.n){ const x=g(), L=GM.L, perfect=GM.miss===0; x.lvl.pat=L+1; const r=award(perfect?3:2); return win({title:`Smart thinking! Level ${L} done`, ar:"تفكير ذكي! خلصتي المستوى", perfect, r, again:"pat", next:`Level ${L+1} ➜`}); }
+  GM.q=patQ(GM.L); render(); }
+
+/* ---------- Dress Up Show ---------- */
+const DTH=[
+ {k:"beach", e:"🏖️", n:"Beach day",      ar:"يوم في البحر", bg:"linear-gradient(180deg,#8fd3ff 0%,#bfe9ff 55%,#ffe9a8 56%,#ffd77a 100%)"},
+ {k:"snow",  e:"❄️", n:"Snow day",       ar:"يوم تلج",      bg:"linear-gradient(180deg,#cfe3ff 0%,#eef5ff 60%,#ffffff 61%,#e8f0fb 100%)"},
+ {k:"party", e:"👑", n:"Princess party", ar:"حفلة أميرات",  bg:"linear-gradient(180deg,#e0c3fc 0%,#ffc8dd 62%,#f7a8c8 63%,#e58bb4 100%)"},
+ {k:"school",e:"🏫", n:"School day",     ar:"يوم مدرسة",    bg:"linear-gradient(180deg,#fff3b0 0%,#fff9d6 60%,#caffbf 61%,#9be39b 100%)"},
+ {k:"sport", e:"⚽", n:"Sports day",     ar:"يوم رياضة",    bg:"linear-gradient(180deg,#a8e6ff 0%,#d6f4ff 58%,#6ccf6c 59%,#3fae4f 100%)"},
+ {k:"ballet",e:"🩰", n:"Ballet show",    ar:"عرض باليه",    bg:"linear-gradient(180deg,#5b2a86 0%,#8e4fc0 60%,#c9a27e 61%,#a98261 100%)"},
+ {k:"rain",  e:"🌧️", n:"Rainy day",      ar:"يوم مطر",      bg:"linear-gradient(180deg,#8d99ae 0%,#c3ccd8 60%,#6c7a89 61%,#56626f 100%)"}
+];
+const DSL=[
+ {k:"hat",   n:"Hat",    ar:"طاقية", it:[["👒","beach","Sun hat"],["👑","party","Crown"],["🎩","party","Top hat"],["🧢","school sport","Cap"],["🎀","party ballet school","Bow"]]},
+ {k:"outfit",n:"Clothes",ar:"لبس",   it:[["🩱","beach","Swimsuit"],["👗","party ballet","Dress"],["🧥","snow rain","Coat"],["👕","school sport beach","T-shirt"],["🎽","sport","Sports top"],["👘","party","Kimono"],["🥼","school","Lab coat"]]},
+ {k:"shoes", n:"Shoes",  ar:"جزمة",  it:[["🩴","beach","Flip-flops"],["👠","party","Party shoes"],["🥾","snow rain","Boots"],["👟","sport school","Sneakers"],["🩰","ballet","Ballet shoes"],["👡","beach party","Sandals"]]},
+ {k:"extra", n:"Extra",  ar:"حاجة زيادة", it:[["🕶️","beach","Sunglasses"],["🧤","snow","Gloves"],["🧣","snow","Scarf"],["💍","party","Ring"],["👜","party","Handbag"],["🎒","school","School bag"],["⚽","sport","Ball"],["☂️","rain","Umbrella"],["🪄","party ballet","Magic wand"]]}
+];
+const fits=(it,th)=>it[1].split(" ").includes(th);
+function dressStart(){ const x=g(), L=x.lvl.dress||1; const n=L<=2?1:L<=5?2:3;
+  const ths=shuffle(DTH).slice(0,n); GM={scr:"dress", me:GM.me, gems:GM.gems, L, ths, ri:0, miss:0}; dressRound(); render(); }
+function dressRound(){ const th=GM.ths[GM.ri].k, L=GM.L, nOpt=L<=1?3:L<=3?4:L<=5?5:9;
+  GM.slots=DSL.filter(sl=>sl.it.some(it=>fits(it,th))).map(sl=>{ const good=shuffle(sl.it.filter(it=>fits(it,th))).slice(0,1), bad=shuffle(sl.it.filter(it=>!fits(it,th)));
+    return {k:sl.k, n:sl.n, ar:sl.ar, opts:shuffle(good.concat(bad.slice(0,Math.max(1,nOpt-1))))}; });
+  GM.pick={}; GM.tab=GM.slots[0].k; GM.judged=null; GM.tip=""; GM.bad=[]; }
+function dollSVG(p){ const a=S.avatar||{}, hc=a.hairc||"#4a2c1a", sk="#f3c9a8";
+  const E=(e,x,y,sz)=>e?`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" dominant-baseline="central">${e}</text>`:"";
+  const sh=p.shoes?`${E(p.shoes,78,298,40)}<g transform="translate(244 0) scale(-1 1)">${E(p.shoes,122,298,40)}</g>`:`<ellipse cx="82" cy="300" rx="14" ry="7" fill="${sk}"/><ellipse cx="118" cy="300" rx="14" ry="7" fill="${sk}"/>`;
+  return `<svg viewBox="0 0 200 320" aria-label="Dress up doll">
+   <ellipse cx="100" cy="312" rx="62" ry="8" fill="#0003"/>
+   <path d="M60 70 Q58 150 70 168 L130 168 Q142 150 140 70 Z" fill="${hc}"/>
+   <rect x="80" y="200" width="15" height="95" rx="7" fill="${sk}"/><rect x="105" y="200" width="15" height="95" rx="7" fill="${sk}"/>
+   <rect x="54" y="120" width="14" height="80" rx="7" fill="${sk}" transform="rotate(14 61 122)"/><rect x="132" y="120" width="14" height="80" rx="7" fill="${sk}" transform="rotate(-14 139 122)"/>
+   <rect x="92" y="96" width="16" height="20" fill="${sk}"/>
+   ${p.outfit?E(p.outfit,100,165,120):`<path d="M70 118 Q100 108 130 118 L128 210 L72 210 Z" fill="#fff" stroke="#ddd"/>`}
+   <circle cx="100" cy="70" r="36" fill="${sk}"/>
+   <path d="M64 70 Q66 32 100 30 Q134 32 136 70 Q122 48 100 54 Q80 46 64 70Z" fill="${hc}"/>
+   <circle cx="87" cy="72" r="4.5" fill="#2b2d42"/><circle cx="113" cy="72" r="4.5" fill="#2b2d42"/><circle cx="88.5" cy="70.5" r="1.4" fill="#fff"/><circle cx="114.5" cy="70.5" r="1.4" fill="#fff"/>
+   <circle cx="80" cy="84" r="6" fill="#ff9ebb" opacity=".6"/><circle cx="120" cy="84" r="6" fill="#ff9ebb" opacity=".6"/>
+   <path d="M91 88 Q100 96 109 88" stroke="#c2185b" stroke-width="3" fill="none" stroke-linecap="round"/>
+   ${sh}
+   ${E(p.hat,100,30,62)}
+   ${E(p.extra,166,200,46)}
+  </svg>`; }
+function vDress(){ const th=GM.ths[GM.ri], sl=GM.slots.find(z=>z.k===GM.tab)||GM.slots[0];
+  const all=GM.slots.every(z=>GM.pick[z.k]);
+  const J=GM.judged;
+  return `<div class="gm-wrap">${head(`👗 Dress Up Show · Level ${GM.L}`, "لبّسي العروسة على حسب المكان، والحكام هيدوكي درجات", "town")}
+  <div class="ds-wrap">
+   <div class="ds-stage" style="background:${th.bg}"><span class="ds-theme">${th.e} ${th.n}${GM.ths.length>1?` · ${GM.ri+1}/${GM.ths.length}`:""}<small dir="rtl">${th.ar}</small></span>${dollSVG(GM.pick)}</div>
+   <div class="gm-wrap">
+    ${J?`<div class="ds-judges">${J.sc.map((v,i)=>`<div class="ds-j" style="animation-delay:${i*.25}s">${["🐱","🐼","🦊"][i]}<b>${v}</b></div>`).join("")}</div>
+      ${J.ok?`<div class="duper" style="text-align:center">✨ Perfect look! ✨</div><div class="row"><button class="btn" data-gm="dsnext">${GM.ri+1<GM.ths.length?"Next show ➜":"Finish 🏆"}</button></div>`
+       :`<div class="ds-tip">${GM.tip}</div><div class="row"><button class="btn" data-gm="dsfix">Fix it ✏️ صلّحي</button></div>`}`
+    :`<p style="margin:0;font-size:1.15rem;text-align:center">Dress her for <b>${th.n}</b>! ${th.e}<br><span dir="rtl" class="hint" style="font-size:1rem">لبّسيها لـ ${th.ar}</span></p>
+     <div class="ds-slots">${GM.slots.map(z=>`<button class="ds-slot${GM.bad.includes(z.k)?" bad":""}" data-gm="dstab" data-k="${z.k}" aria-current="${z.k===sl.k}"><span class="e">${GM.pick[z.k]||"❔"}</span>${z.n}<small dir="rtl" class="hint">${z.ar}</small></button>`).join("")}</div>
+     <div class="ds-opts">${sl.opts.map(it=>`<button class="ds-opt${GM.pick[sl.k]===it[0]?" on":""}" data-gm="dsput" data-e="${it[0]}" aria-label="${it[2]}">${it[0]}</button>`).join("")}</div>
+     <div class="row"><button class="btn" data-gm="dsshow" ${all?"":"disabled style=\"opacity:.5\""}>✨ Show the judges! ورّي الحكام</button></div>`}
+    <div class="row"><button class="btn sm alt" data-gm="enter" data-k="go:dress">🪞 Change my own look · غيّري شكلك</button></div>
+   </div></div></div>`; }
+function dressJudge(){ const th=GM.ths[GM.ri].k; const wrong=GM.slots.filter(z=>{ const it=DSL.find(d=>d.k===z.k).it.find(i=>i[0]===GM.pick[z.k]); return !it||!fits(it,th); });
+  const ratio=1-wrong.length/GM.slots.length; const base=Math.round(ratio*10);
+  GM.judged={ok:!wrong.length, sc:[0,1,2].map(i=>Math.max(1,Math.min(10,wrong.length?base-(i===1?1:0):10)))};
+  if(wrong.length){ GM.miss++; GM.bad=wrong.map(z=>z.k); const z=wrong[0], it=DSL.find(d=>d.k===z.k).it.find(i=>i[0]===GM.pick[z.k]);
+    GM.tip=`Hmm… ${GM.pick[z.k]} ${it?it[2]:""} for ${GM.ths[GM.ri].n}? Try another ${z.n.toLowerCase()}! 🤔<br><span dir="rtl">${GM.pick[z.k]} مش مناسب لـ ${GM.ths[GM.ri].ar}. جرّبي حاجة تانية!</span>`; sfx.no(); }
+  else { GM.bad=[]; sfx.ok(); }
+  render(); }
 
 /* ---------- win ---------- */
 function win(o){ GM.win=o; GM.scr="win"; sfx.win();
   speak(o.perfect?`Super duper, ${kidName()}! ${o.r.got?`${o.r.got} stars for you!`:""}`:`Well done, ${kidName()}! ${o.r.got?`${o.r.got} stars for you!`:""}`, true);
   render(); }
 function vWin(){ const o=GM.win, x=g();
-  return `<div class="sheet"><div style="font-size:4rem">${o.pic?"🖼️":"🏆"}</div><h2>${o.title}</h2><span class="ar" dir="rtl">${o.ar}</span>
+  return `<div class="sheet"><div style="font-size:4rem">${o.scene?"🖼️":"🏆"}</div><h2>${o.title}</h2><span class="ar" dir="rtl">${o.ar}</span>
   ${o.perfect?`<div class="duper">🌟 Super duper, ${esc(kidName())}! 🌟</div>`:""}
-  ${o.pic?`<div class="cn-pk cn-big" style="background:#fff2">${miniHTML(o.pic,cnState(o.pic))}</div>`:""}
+  ${o.scene?`<div class="cn-thumb" style="max-width:360px">${sceneSVG(o.scene,csState(o.scene),"art")}</div>`:""}
   <p style="margin:0;font-size:1.2rem">${o.r.got?`+${o.r.got} ★ stars!${o.r.ns.length?" New sticker: "+o.r.ns.join(" "):""}`:x.dayStars>=CAP?"Game stars are full for today. Learn to earn more stars! نجوم الألعاب خلصت النهارده":"Great job! 👏"}</p>
   <div class="row"><button class="btn" data-gm="${o.again}">${o.next}</button><button class="btn alt" data-gm="town">🎮 Town</button></div></div>`; }
 
@@ -5657,21 +5994,22 @@ document.addEventListener("pointerdown", ev=>{
   const sh=ev.target.closest(".sr-sh");
   if(sh && GM.scr==="shadow" && GM.pick){ const t=GM.T[+sh.dataset.ti]; if(t&&!t.done){ if(t.e===GM.pick) shadowDrop(GM.pick,t.x,t.y,true); else shadowDrop(GM.pick,t.x,t.y,false); } return; }
   if(GM.scr==="room" && ev.target.closest("#srRoom") && GM.sel!=null){ GM.sel=null; render(); return; }
-  const c=ev.target.closest(".cn-c[data-ci]");
-  if(GM.scr==="color" && ev.target.closest("#cnGrid")){ D={k:"paint"}; if(c) paintCell(c); ev.preventDefault(); }
+  if(GM.scr==="color" && ev.target.closest("#cnStage")){ D={k:"paint"}; const c=ev.target.closest("[data-rg]"); if(c) paintRegion(+c.dataset.rg); ev.preventDefault(); }
 }, true);
 document.addEventListener("pointermove", ev=>{ if(!D) return;
-  if(D.k==="tray"){ if(!D.gh && Math.hypot(ev.clientX-D.sx,ev.clientY-D.sy)>10){ D.gh=document.createElement("div"); D.gh.className="sr-ghost"; D.gh.textContent=D.e; document.body.appendChild(D.gh); }
+  if(D.k==="tray"){ if(!D.gh && Math.hypot(ev.clientX-D.sx,ev.clientY-D.sy)>10){ D.gh=document.createElement("div"); D.gh.className="sr-ghost"; D.gh.innerHTML=stInner(D.e,"90px"); document.body.appendChild(D.gh); }
     if(D.gh){ D.gh.style.left=ev.clientX+"px"; D.gh.style.top=ev.clientY+"px"; ev.preventDefault(); } }
   else if(D.k==="st"){ const p=roomPt(ev), rm=curRm(), s=rm&&rm.st[D.i]; if(!s) return; if(Math.hypot(ev.clientX-D.sx,ev.clientY-D.sy)>4) D.mv=true;
     s.x=Math.max(2,Math.min(98,p.x+D.ox)); s.y=Math.max(2,Math.min(98,p.y+D.oy)); D.el.style.left=s.x+"%"; D.el.style.top=s.y+"%"; ev.preventDefault(); }
-  else if(D.k==="paint"){ const el=document.elementFromPoint(ev.clientX,ev.clientY); const c=el&&el.closest&&el.closest(".cn-c[data-ci]"); if(c) paintCell(c); ev.preventDefault(); }
+  else if(D.k==="paint"){ const el=document.elementFromPoint(ev.clientX,ev.clientY); const c=el&&el.closest&&el.closest("#cnStage [data-rg]"); if(c && GM.num===SC[GM.pi].r[+c.dataset.rg].n) paintRegion(+c.dataset.rg); ev.preventDefault(); }
 }, {passive:false});
 function endDrag(ev){ if(!D) return; const d=D; D=null;
-  if(d.k==="tray"){ if(d.gh){ d.gh.remove(); const p=roomPt(ev); if(p.inside){ if(GM.scr==="shadow") shadowDrop(d.e,p.x,p.y,false); else addSticker(d.e,p.x,p.y); } }
+  if(d.k==="tray"){ if(d.gh){ d.gh.remove(); const p=roomPt(ev); if(p.inside){ if(GM.scr==="shadow") shadowDrop(d.e,p.x,p.y,false); else addSticker(d.e,p.x,p.y,true); } }
     else { if(GM.scr==="shadow"){ GM.pick = GM.pick===d.e?null:d.e; sfx.tap(); document.querySelectorAll("#srTray .sr-ti").forEach(z=>z.classList.toggle("on", z.dataset.tray===GM.pick)); document.querySelectorAll(".sr-sh").forEach(z=>{ const t=GM.T[+z.dataset.ti]; z.classList.toggle("pick", !!t&&!t.done&&t.e===GM.pick); }); }
       else { const wall=WALLY.includes(d.e); addSticker(d.e, 10+rnd(80), wall?18+rnd(30):66+rnd(20)); } } }
-  else if(d.k==="st"){ save(); if(GM.sel!==d.i){ GM.sel=d.i; render(); } }
+  else if(d.k==="st"){ const rm=curRm(), s=rm&&rm.st[d.i];
+    if(s && d.mv){ const z=roomShadowFit(rm, s.e, s.x, s.y); if(z){ s.x=z.x; s.y=z.y; s.s=z.s; s.r=0; s.f=1; GM.sel=null; save(); render(); wordPop(z); return roomShadowDone(rm); } }
+    save(); if(GM.sel!==d.i){ GM.sel=d.i; render(); } }
   else if(d.k==="paint") save();
 }
 document.addEventListener("pointerup", endDrag); document.addEventListener("pointercancel", ev=>{ if(D&&D.gh) D.gh.remove(); if(D&&D.k!=="tray") save(); D=null; });
@@ -5687,8 +6025,10 @@ document.addEventListener("click", ev=>{
   if(a==="house"){ sfx.tap(); GM={scr:"house", me:GM.me, gems:GM.gems}; return render(); }
   if(a==="btype"){ x.b.type=t.dataset.t; sfx.tap(); save(); return render(); }
   if(a==="addroom"){ sfx.tap(); GM.scr="addroom"; return render(); }
-  if(a==="newroom"){ if(x.b.rooms.length<MAXROOMS){ x.b.rooms.push(newRoom(t.dataset.th)); save(); sfx.ok(); } GM={scr:"room", me:GM.me, gems:GM.gems, ri:x.b.rooms.length-1, cat:"home", sel:null}; return render(); }
-  if(a==="room"){ if(timeUp()) return go({name:"rest"}); sfx.tap(); GM={scr:"room", me:GM.me, gems:GM.gems, ri:+t.dataset.i, cat:GM.cat||"home", sel:null}; return render(); }
+  if(a==="newroom"){ if(x.b.rooms.length<MAXROOMS){ x.b.rooms.push(newRoom(t.dataset.th)); save(); sfx.ok(); } GM={scr:"room", me:GM.me, gems:GM.gems, ri:x.b.rooms.length-1, cat:null, sel:null}; return render(); }
+  if(a==="room"){ if(timeUp()) return go({name:"rest"}); sfx.tap(); GM={scr:"room", me:GM.me, gems:GM.gems, ri:+t.dataset.i, cat:null, sel:null}; return render(); }
+  if(a==="roomback"){ sfx.tap(); GM={scr:"room", me:GM.me, gems:GM.gems, ri:GM.ri, cat:null, sel:null}; return render(); }
+  if(a==="newsh"){ const rm=curRm(); rm.sh=rshNew(rm.th); GM.cat="shadows"; sfx.ok(); save(); return render(); }
   if(a==="cat"){ GM.cat=t.dataset.c; GM.sel=null; sfx.tap(); return render(); }
   if(a==="buypack"){ const p=PACKS.find(z=>z.id===t.dataset.c); if(!p||x.packs[p.id]) return;
     if(wallet()<p.cost){ sfx.no(); return toast(`Need ${p.cost-wallet()} more ★`); }
@@ -5706,20 +6046,37 @@ document.addEventListener("click", ev=>{
     if(rm.st.length>=6 && !x.paid["rm"+rm.id]){ x.paid["rm"+rm.id]=1; r=award(1); }
     if(rm.st.length<6){ sfx.tap(); toast(`Add ${6-rm.st.length} more stickers for a star ⭐ ضيفي ${6-rm.st.length} ستيكرز كمان`); GM={scr:"house", me:GM.me, gems:GM.gems}; return render(); }
     return win({title:"What a beautiful room!", ar:"أوضة تجنن!", perfect:false, r, again:"house", next:"🏠 Back to my house"}); }
+  if(a==="dstab"){ GM.tab=t.dataset.k; sfx.tap(); return render(); }
+  if(a==="dsput"){ GM.pick[GM.tab]=t.dataset.e; GM.bad=GM.bad.filter(k=>k!==GM.tab); sfx.tap(); const nx=GM.slots.find(z=>!GM.pick[z.k]); if(nx) GM.tab=nx.k; return render(); }
+  if(a==="dsshow"){ if(!GM.slots.every(z=>GM.pick[z.k])) return; return dressJudge(); }
+  if(a==="dsfix"){ GM.judged=null; GM.tab=GM.bad[0]||GM.tab; sfx.tap(); return render(); }
+  if(a==="dsnext"){ if(GM.ri+1<GM.ths.length){ GM.ri++; dressRound(); sfx.tap(); return render(); }
+    const L=GM.L, perfect=GM.miss===0; x.lvl.dress=L+1; const r=award(perfect?3:2);
+    return win({title:`Fashion star! Level ${L} done`, ar:"نجمة الموضة! خلصتي المستوى", perfect, r, again:"dressagain", next:`Level ${L+1} ➜`}); }
+  if(a==="dressagain"){ if(timeUp()) return go({name:"rest"}); sfx.tap(); return dressStart(); }
   if(a==="cpick"){ sfx.tap(); GM={scr:"cpick", me:GM.me, gems:GM.gems}; return render(); }
-  if(a==="pic"){ if(timeUp()) return go({name:"rest"}); sfx.tap(); const pp=PICS[+t.dataset.i], ps=cnState(pp); if(ps.done && ps.f.indexOf("0")<0) ps.f=""; GM={scr:"color", me:GM.me, gems:GM.gems, pi:+t.dataset.i, num:1}; return render(); }
-  if(a==="num"){ GM.num=+t.dataset.n; sfx.tap(); document.querySelectorAll(".cn-pal button").forEach(b=>b.classList.toggle("on", +b.dataset.n===GM.num)); const p=PICS[GM.pi], cells=p.g.join(""); document.querySelectorAll("#cnGrid .cn-c[data-ci]").forEach(c=>c.classList.toggle("hl", +cells[+c.dataset.ci]===GM.num)); return; }
-  if(a==="color-again"){ if(timeUp()) return go({name:"rest"}); const n=PICS.length, cur=GM.pi||0; let i=-1;
-    for(let k=1;k<=n;k++){ const j=(cur+k)%n; if(!cnState(PICS[j]).done){ i=j; break; } }
-    if(i<0){ i=(cur+1)%n; cnState(PICS[i]).f=""; }
-    sfx.tap(); GM={scr:"color", me:GM.me, gems:GM.gems, pi:i, num:1}; return render(); }
+  if(a==="pic"){ if(timeUp()) return go({name:"rest"}); sfx.tap(); const sc=SC[+t.dataset.i], st=csState(sc); if(st.done && !st.f.includes("0")) st.f="";
+    const first=sc.r.find((r2,k)=>st.f[k]!=="1"); GM={scr:"color", me:GM.me, gems:GM.gems, pi:+t.dataset.i, num:first?first.n:1}; return render(); }
+  if(a==="num"){ GM.num=+t.dataset.n; sfx.tap(); document.querySelectorAll(".cn-pal button").forEach(b=>b.classList.toggle("on", +b.dataset.n===GM.num)); const stg=$("#cnStage"), sc=SC[GM.pi]; if(stg) stg.innerHTML=sceneSVG(sc,csState(sc),"play",GM.num); return; }
+  if(a==="hangpic"){ sfx.tap(); GM={scr:"room", me:GM.me, gems:GM.gems, ri:0, cat:"paint", sel:null}; return render(); }
+  if(a==="tiles"||a==="tilesagain"){ if(timeUp()) return go({name:"rest"}); sfx.tap(); if(a==="tilesagain"&&GM.w){ const w=GM.w; GM={scr:"tiles", me:GM.me, gems:GM.gems, L:GM.L, w, got:[], need:w[0].split(""), hearts:3, taps:0, goal:10+GM.L*3, lost:0, phase:"play"}; return render(); } return tilesStart(); }
+  if(a==="tlpick"){ const b=GM.bag[+t.dataset.k]; if(!b||b.used) return; if(b.ch===GM.need[GM.built.length]){ b.used=true; GM.built.push(b.ch); sfx.tap();
+      if(GM.built.length===GM.need.length){ const x2=g(), L=GM.L, perfect=GM.lost===0&&GM.wrong===0; x2.lvl.tiles=L+1; const r=award(perfect?3:2); speak(GM.w[0].toLowerCase(), true);
+        return win({title:`${GM.w[1]} ${GM.w[0]}! Level ${L} done`, ar:`كوّنتي كلمة ${GM.w[2]}!`, perfect, r, again:"tiles", next:`Level ${L+1} ➜`}); }
+      return render(); }
+    GM.wrong++; sfx.no(); t.classList.remove("tl-shake"); void t.offsetWidth; t.classList.add("tl-shake"); return; }
+  if(a==="tlclear"){ GM.built=[]; GM.bag.forEach(b=>b.used=false); sfx.tap(); return render(); }
+  if(a==="memo"){ if(timeUp()) return go({name:"rest"}); sfx.tap(); return memoStart(); }
+  if(a==="mflip") return memoFlip(+t.dataset.i);
+  if(a==="pat"){ if(timeUp()) return go({name:"rest"}); sfx.tap(); return patStart(); }
+  if(a==="pans") return patAnswer(t.dataset.v, t);
 }, true);
 
 /* ---------- parent area ---------- */
-function parentHTML(){ const x=g(), done=PICS.filter(p=>(x.cn[p.id]||{}).done).length;
+function parentHTML(){ const x=g(), done=SC.filter(sc=>csState(sc).done).length;
   return `<div class="card" id="gm-parent"><h2>🎮 Games</h2>
   <label style="display:flex;gap:10px;align-items:center;font-weight:800"><input type="checkbox" data-gmp="on" ${x.on?"checked":""} style="width:26px;height:26px"> Show the Games tab · إظهار الألعاب</label>
-  <p class="hint">Games count toward the daily play time. Games give at most ${CAP} stars a day (today: ${x.dayStars}). Sticker Room level ${x.lvl.shadow}, ${x.b.rooms.length} rooms built, ${done}/${PICS.length} pictures colored.</p></div>`; }
+  <p class="hint">Games count toward the daily play time. Games give at most ${CAP} stars a day (today: ${x.dayStars}). ${x.b.rooms.length} rooms built, ${done}/${SC.length} big pictures colored. Levels: Letter Tiles ${x.lvl.tiles||1}, Memory ${x.lvl.memo||1}, Patterns ${x.lvl.pat||1}.</p></div>`; }
 document.addEventListener("change", ev=>{ if(ev.target.dataset && ev.target.dataset.gmp==="on"){ g().on=ev.target.checked; save(); render(); } });
 
 /* ---------- play time ---------- */
@@ -5748,9 +6105,10 @@ render = function(){
     if(inG){
       if(!g().on){ view={name:"home", subject:"math"}; return render(); }
       document.body.classList.remove("islz"); stopLoop();
-      const fn={town:vTown, shadow:vShadow, house:vHouse, addroom:vAddRoom, room:vRoom, cpick:vCPick, color:vColor, win:vWin}[GM.scr]||vTown;
+      const fn={tiles:()=>GM.phase==="play"?vTiles():vTilesEnd(), memo:vMemo, pat:vPat, dress:vDress, town:vTown, shadow:vShadow, house:vHouse, addroom:vAddRoom, room:vRoom, cpick:vCPick, color:vColor, win:vWin}[GM.scr]||vTown;
       $("#stage").innerHTML = fn();
       if(GM.scr==="town") startTown();
+      if(GM.scr==="tiles" && GM.phase==="play") tilesRun();
       /* the zone welcome card belongs to the learning zones; never show it over the games */
       const noEntry=()=>{ if(view&&view.name==="games"){ const z=document.getElementById("zentry"); if(z) z.remove(); } }; noEntry(); setTimeout(noEntry,80); setTimeout(noEntry,1150);
     }
@@ -5761,7 +6119,7 @@ render = function(){
 };
 const _go = go;
 go = function(v){ const from=view&&view.name; if(v && v.name==="games" && from!=="games") GM={scr:"town", me:GM.me, gems:GM.gems}; const r=_go.apply(this, arguments); return r; };
-window.Games21 = {g, PICS, PACKS, get GM(){return GM;}};
+window.Games21 = {g, PICS, SC, PACKS, get GM(){return GM;}};
 try{ render(); }catch(_){}
 })();
 </script>
