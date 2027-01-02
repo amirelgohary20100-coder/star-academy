@@ -5343,13 +5343,12 @@ setTimeout(poll, 1500);
 .gm-bld .lb{background:#0009;border-radius:12px;padding:3px 10px;font-family:var(--display);font-weight:800;font-size:clamp(.8rem,1.7cqw,1.2rem);white-space:nowrap}
 .gm-bld .lb small{display:block;font-family:var(--body);font-weight:700;opacity:.8;text-align:center}
 .gm-deco{position:absolute;transform:translate(-50%,-100%);font-size:5cqw;pointer-events:none}
-.gm-me{position:absolute;width:9cqw;height:11cqw;transform:translate(-50%,-92%);pointer-events:none;z-index:5}
-.gm-me .bob{width:100%;height:100%;animation:gmbob .5s infinite alternate paused}
-.gm-me.walk .bob{animation-play-state:running}
-@keyframes gmbob{to{transform:translateY(-6%)}}
-.gm-me svg,.gm-me img{width:100%;height:100%;display:block}
-.gm-me .face{border-radius:50%;overflow:hidden;width:70%;height:58%;margin:0 auto;border:3px solid var(--star);background:var(--panel)}
-.gm-me .feet{text-align:center;font-size:3cqw;line-height:1}
+.gm-me{position:absolute;width:11cqw;height:13.75cqw;transform:translate(-50%,-100%);pointer-events:none;z-index:5}
+.gm-me::after{content:"";position:absolute;left:12%;right:12%;bottom:-1.2cqw;height:2.4cqw;border-radius:50%;background:#0005;filter:blur(2px);z-index:-1}
+.gm-me .bob{width:100%;height:100%;transform-origin:50% 100%}
+.gm-me.walk .bob{animation:gmwalk .36s infinite alternate ease-in-out}
+@keyframes gmwalk{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-3%)}}
+.gm-me svg{width:100%;height:100%;display:block;overflow:visible}
 .gm-gem{position:absolute;transform:translate(-50%,-50%);font-size:3.4cqw;pointer-events:none;animation:gmtw 1.2s infinite alternate}
 .gm-tap{position:absolute;width:4cqw;height:4cqw;border-radius:50%;border:3px solid var(--star);transform:translate(-50%,-50%);pointer-events:none;animation:gmping .6s ease-out forwards}
 @keyframes gmping{from{opacity:1;scale:.3}to{opacity:0;scale:1.6}}
@@ -5424,7 +5423,7 @@ setTimeout(poll, 1500);
 (function(){
 "use strict";
 /* ===== v21 Games: walk-around town + Sticker Room (shadows) + Big House/Hotel + Color by Number ===== */
-const PICS = [{"id":"heart","n":"Heart","ar":"قلب","c":["#ff4d6d","#ff9ebb"],"g":["............","..111..111..",".12221122221",".12222222221",".12222222221","..122222221.","...1222221..","....12221...",".....121....","......1.....","............"]},{"id":"star","n":"Star","ar":"نجمة","c":["#ffb703","#ffe066"],"g":[".....1.....","....121....","....121....","11112221111",".122222221.","..1222221..","..1222221..",".122212221.",".1221.1221.",".11.....11."]},{"id":"rocket","n":"Rocket","ar":"صاروخ","c":["#e9ecef","#ef476f","#4cc9f0","#ff9f1c"],"g":["....22....","...2222...","...1111...","..113311..","..133331..","..113311..","..111111..","..111111..",".22111122.","22.1111.22","...4444...","....44...."]},{"id":"cat","n":"Cat","ar":"قطة","c":["#ff9f43","#ffc8dd","#2b2d42","#ffffff"],"g":[".1........1.",".11......11.",".121....121.",".1111111111.","111111111111","113311113311","113311113311","111111111111","111112211111","111111111111",".1111111111.","..11111111.."]},{"id":"house","n":"House","ar":"بيت","c":["#e63946","#ffd166","#8d5524","#90e0ef","#52b788"],"g":[".....11.....","....1111....","...111111...","..11111111..",".1111111111.","..22222222..","..24422222..","..24422332..","..22222332..","..22222332..","555555555555"]},{"id":"icecream","n":"Ice cream","ar":"آيس كريم","c":["#ff8fab","#fff1e6","#c68b59","#e76f51"],"g":["....4.....","...111....","..11111...",".1112111..",".1222221..","..22222...","..33333...","...333....","...333....","....3.....","....3....."]},{"id":"flower","n":"Flower","ar":"وردة","c":["#c77dff","#ffd60a","#2d6a4f","#74c69d"],"g":["....11....","...1111...",".11.11.11.","1111221111","1111221111",".11.11.11.","...1111...","....33....",".44.33....","..4433.44.","....3344..","....33...."]},{"id":"planet","n":"Planet","ar":"كوكب","c":["#7b2cbf","#c77dff","#ffd166"],"g":["............","....1111....","..11122111..",".1112222113.",".111122113..","33311111333.",".3333333333.","..1111333...","..11111111..","...111111...","....1111....","............"]},{"id":"fish","n":"Fish","ar":"سمكة","c":["#ff9f1c","#ffbf69","#2b2d42","#4cc9f0"],"g":["............","....111.....","...11111...1","..1122111.11",".1132211111.",".1122221111.","..1122111.11","...11111...1","....111.....",".4......4...","..4..4.....4"]},{"id":"rainbow","n":"Rainbow","ar":"قوس قزح","c":["#ef476f","#ff9f1c","#ffd166","#06d6a0","#118ab2","#ffffff"],"g":["...111111...","..12222221..",".1233333321.","123444444321","123455554321","12345..54321","12345..54321","66345..54366","666......666"]}];
+const PICS = [{"id":"heart","n":"Heart","ar":"قلب","c":["#ff4d6d","#ff9ebb"],"g":["...........",".111...111.","12221.12221","12222122221","12222222221","12222222221",".122222221.","..1222221..","...12221...","....121....",".....1....."]},{"id":"star","n":"Star","ar":"نجمة","c":["#ffb703","#ffe066"],"g":[".....1.....","....121....","....121....","11112221111",".122222221.","..1222221..","..1222221..",".122212221.",".1221.1221.",".11.....11."]},{"id":"rocket","n":"Rocket","ar":"صاروخ","c":["#e9ecef","#ef476f","#4cc9f0","#ff9f1c"],"g":["....22....","...2222...","...1111...","..113311..","..133331..","..113311..","..111111..","..111111..",".22111122.","22.1111.22","...4444...","....44...."]},{"id":"cat","n":"Cat","ar":"قطة","c":["#ff9f43","#ffc8dd","#2b2d42","#ffffff"],"g":[".1........1.",".11......11.",".121....121.",".1111111111.","111111111111","113311113311","113311113311","111111111111","111112211111","111111111111",".1111111111.","..11111111.."]},{"id":"house","n":"House","ar":"بيت","c":["#e63946","#ffd166","#8d5524","#90e0ef","#52b788"],"g":[".....11.....","....1111....","...111111...","..11111111..",".1111111111.","..22222222..","..24422222..","..24422332..","..22222332..","..22222332..","555555555555"]},{"id":"icecream","n":"Ice cream","ar":"آيس كريم","c":["#ff8fab","#fff1e6","#c68b59","#e76f51"],"g":["....4....","...111...","..11111..",".1112111.",".1222221.","..22222..","..33333..","...333...","...333...","....3....","....3...."]},{"id":"flower","n":"Flower","ar":"وردة","c":["#c77dff","#ffd60a","#2d6a4f","#74c69d"],"g":["....11....","...1111...",".11.11.11.","1111221111","1111221111",".11.11.11.","...1111...","....33....",".44.33....","..4433.44.","....3344..","....33...."]},{"id":"planet","n":"Planet","ar":"كوكب","c":["#7b2cbf","#c77dff","#ffd166"],"g":["....1111....","..11222211..",".1122222211.",".1222222221.","333333333333",".3311111133.","..11111111..","...111111...","....1111...."]},{"id":"fish","n":"Fish","ar":"سمكة","c":["#ff9f1c","#ffbf69","#2b2d42","#4cc9f0"],"g":["............","....111.....","...11111...1","..1122111.11",".1132211111.",".1122221111.","..1122111.11","...11111...1","....111.....",".4......4...","..4..4.....4"]},{"id":"rainbow","n":"Rainbow","ar":"قوس قزح","c":["#ef476f","#ff9f1c","#ffd166","#06d6a0","#118ab2","#ffffff"],"g":["...111111...","..12222221..",".1233333321.","123444444321","123455554321","12345..54321","12345..54321","66345..54366","666......666"]}];
 const CAP = 10;            /* stars per day from games, so learning stays the main way to earn */
 const PACKCOST = 15;
 const PACKS = [
@@ -5462,6 +5461,7 @@ const THEMES = {
 const WALLS = ["#ffc8dd","#e0c3fc","#bde0fe","#caffbf","#fff3b0","#ffd6a5","#ffffff","#1b1450","#2b2d42","#ff8fab"];
 const FLOORS= ["#c98b5a","#a47148","#d9d9e3","#6ccf6c","#48cae4","#b8a1d9","#ffafcc","#4a3d9a","#f1faee"];
 const MAXROOMS = 16;
+const WALLY = "🖼️ 🕰️ 💡 🪞 📺 ⭐ 🌟 🌙 🪐 ☀️ 🛸 🛰️ ☄️ 🌍 🌌 ✨ 🦋 🐝 🦉 🌈 ☁️ 🎈 🪁 🎀 💖 👑 🔮 🧚‍♀️ 🫧 🎊 🎆 🎉".split(" ");
 
 const g = () => { const x = S.games ||= {};
   x.on ??= true; x.lvl ||= {shadow:1}; x.day ||= ""; x.dayStars ||= 0; x.packs ||= {}; x.cn ||= {}; x.paid ||= {};
@@ -5487,7 +5487,7 @@ function stopLoop(){ cancelAnimationFrame(RAF); RAF=0; }
 
 /* ---------- screens ---------- */
 function head(title, ar, back){ const x=g();
-  return `<div class="gm-top">${back?`<button class="gm-back" data-gm="${back}">⬅ ${back==="town"?"Town":"Back"}</button>`:""}<div><h1>${title}</h1><span class="ar" dir="rtl" lang="ar">${ar}</span></div>
+  return `<div class="gm-top">${back?`<button class="gm-back" data-gm="${back}">⬅ ${back==="town"?"Town":back==="house"?"My house":"Back"}</button>`:""}<div><h1>${title}</h1><span class="ar" dir="rtl" lang="ar">${ar}</span></div>
   <span class="gm-meter">🎮 Game stars today <b>${x.dayStars}/${CAP}</b></span></div>`; }
 
 const BLD = [
@@ -5507,26 +5507,31 @@ function vTown(){ const x=g();
    <span class="gm-deco" style="left:6%;top:70%">🌳</span><span class="gm-deco" style="left:31%;top:66%">🌷</span><span class="gm-deco" style="left:56%;top:68%">🌳</span><span class="gm-deco" style="left:96%;top:76%">🌲</span><span class="gm-deco" style="left:30%;top:22%;font-size:7cqw">🪐</span><span class="gm-deco" style="left:60%;top:20%;font-size:4cqw">🌙</span>
    ${BLD.map(b=>`<button class="gm-bld" data-gm="enter" data-k="${b.k}" style="left:${b.x}%;top:${b.y}%"><span class="ic">${b.e}</span><span class="lb">${b.n}<small dir="rtl">${b.ar}</small></span></button>`).join("")}
    ${GM.gems.map((m,i)=>m.got?"":`<span class="gm-gem" id="gmg${i}" style="left:${m.x}%;top:${m.y}%">💎</span>`).join("")}
-   <div class="gm-me" id="gmMe" style="left:${GM.me.x}%;top:${GM.me.y}%"><div class="bob"><div class="face">${faceHTML()}</div><div class="feet">👟👟</div></div></div>
+   <div class="gm-me" id="gmMe" style="left:${GM.me.x}%;top:${GM.me.y}%"><div class="bob">${avatarSVG(S.avatar)}</div></div>
   </div>
   <div class="gm-tiles">
-   <button class="gm-tile" data-gm="enter" data-k="shadow"><span class="e">🧸</span><div><b>Sticker Room</b><span>Put each sticker on its shadow · Level ${x.lvl.shadow}</span></div></button>
    <button class="gm-tile" data-gm="enter" data-k="house"><span class="e">${x.b.type==="hotel"?"🏨":"🏠"}</span><div><b>My Big ${x.b.type==="hotel"?"Hotel":"House"}</b><span>${x.b.rooms.length} rooms to decorate</span></div></button>
+   <button class="gm-tile" data-gm="enter" data-k="shadow"><span class="e">🧸</span><div><b>Sticker Room</b><span>Put each sticker on its shadow · Level ${x.lvl.shadow}</span></div></button>
    <button class="gm-tile" data-gm="enter" data-k="color"><span class="e">🎨</span><div><b>Color by Number</b><span>${PICS.filter(p=>(x.cn[p.id]||{}).done).length} of ${PICS.length} pictures done</span></div></button>
   </div></div>`; }
 
 function startTown(){ const town=$("#gmTown"); if(!town) return; const me=$("#gmMe");
   let last=performance.now();
   const step = t => { if(view.name!=="games"||GM.scr!=="town"||!document.body.contains(me)) return; const dt=Math.min(.05,(t-last)/1000); last=t;
-    const M=GM.me, dx=M.tx-M.x, dy=(M.ty-M.y)*.625, d=Math.hypot(dx,dy), sp=26*dt;
-    if(d>.4){ M.x+=dx/d*Math.min(sp,d); M.y+=dy/d*Math.min(sp,d)/.625; me.classList.add("walk"); me.style.left=M.x+"%"; me.style.top=M.y+"%"; me.querySelector(".bob").style.scale=dx<0?"-1 1":"1 1";
+    const M=GM.me, dx=M.tx-M.x, dy=(M.ty-M.y)*.625, d=Math.hypot(dx,dy), sp=30*dt;
+    if(d>.4){ M.x+=dx/d*Math.min(sp,d); M.y+=dy/d*Math.min(sp,d)/.625; me.classList.add("walk"); me.style.left=M.x+"%"; me.style.top=M.y+"%"; me.style.scale=dx<0?"-1 1":"1 1";
       GM.gems.forEach((m,i)=>{ if(!m.got && Math.hypot(m.x-M.x,(m.y-M.y)*.625)<4){ m.got=true; const el=$("#gmg"+i); if(el) el.remove(); sfx.ok(); const left=GM.gems.filter(z=>!z.got).length; toast(left?`💎 ${5-left} of 5 gems`:"💎 You found all 5 gems! Super!"); } });
     } else { me.classList.remove("walk"); if(M.go){ const k=M.go; M.go=null; return enter(k); } }
     RAF=requestAnimationFrame(step); };
   stopLoop(); RAF=requestAnimationFrame(step);
-  town.addEventListener("pointerdown", ev=>{ if(ev.target.closest(".gm-bld")) return; const r=town.getBoundingClientRect(); const x=(ev.clientX-r.left)/r.width*100, y=(ev.clientY-r.top)/r.height*100;
-    GM.me.tx=Math.max(3,Math.min(97,x)); GM.me.ty=Math.max(48,Math.min(97,y)); GM.me.go=null;
-    const p=document.createElement("i"); p.className="gm-tap"; p.style.left=x+"%"; p.style.top=y+"%"; town.appendChild(p); setTimeout(()=>p.remove(),700); });
+  /* tap to walk there; hold and slide the finger and she follows it */
+  let held=false;
+  const aim = (ev, ping) => { const r=town.getBoundingClientRect(); const x=(ev.clientX-r.left)/r.width*100, y=(ev.clientY-r.top)/r.height*100;
+    GM.me.tx=Math.max(3,Math.min(97,x)); GM.me.ty=Math.max(50,Math.min(97,y)); GM.me.go=null;
+    if(ping){ const p=document.createElement("i"); p.className="gm-tap"; p.style.left=x+"%"; p.style.top=y+"%"; town.appendChild(p); setTimeout(()=>p.remove(),700); } };
+  town.addEventListener("pointerdown", ev=>{ if(ev.target.closest(".gm-bld")) return; held=true; aim(ev,true); });
+  town.addEventListener("pointermove", ev=>{ if(held) aim(ev,false); });
+  ["pointerup","pointercancel","pointerleave"].forEach(k=>town.addEventListener(k, ()=>{ held=false; }));
 }
 function walkTo(k){ const b=BLD.find(z=>z.k===k); if(!b||!GM.me) return enter(k); GM.me.tx=b.x; GM.me.ty=Math.max(48,b.y+4); GM.me.go=k; sfx.tap(); }
 
@@ -5602,7 +5607,7 @@ function vRoom(){ const x=g(), rm=curRm(); if(!rm){ GM.scr="house"; return vHous
    <div class="row"><button class="btn sm alt" data-gm="delroom">${GM.delAsk?"Tap again to remove this room":"🗑️ Remove this room"}</button></div></details>
   <div class="row"><button class="btn" data-gm="roomdone">✅ Done! خلصت</button></div></div>`; }
 function addSticker(e, x, y){ const rm=curRm(); if(!rm) return; if(rm.st.length>=60){ sfx.no(); return toast("This room is full! الأوضة مليانة"); }
-  rm.st.push({e, x:Math.max(4,Math.min(96,x)), y:Math.max(4,Math.min(96,y)), s:12, r:0, f:1}); GM.sel=rm.st.length-1; sfx.tap(); save(); render(); }
+  rm.st.push({e, x:Math.max(4,Math.min(96,x)), y:Math.max(4,Math.min(96,y)), s:14, r:0, f:1}); GM.sel=rm.st.length-1; sfx.tap(); save(); render(); }
 
 /* ---------- Color by Number ---------- */
 function cnState(p){ const x=g(); return x.cn[p.id] ||= {f:"", done:false}; }
@@ -5665,7 +5670,7 @@ document.addEventListener("pointermove", ev=>{ if(!D) return;
 function endDrag(ev){ if(!D) return; const d=D; D=null;
   if(d.k==="tray"){ if(d.gh){ d.gh.remove(); const p=roomPt(ev); if(p.inside){ if(GM.scr==="shadow") shadowDrop(d.e,p.x,p.y,false); else addSticker(d.e,p.x,p.y); } }
     else { if(GM.scr==="shadow"){ GM.pick = GM.pick===d.e?null:d.e; sfx.tap(); document.querySelectorAll("#srTray .sr-ti").forEach(z=>z.classList.toggle("on", z.dataset.tray===GM.pick)); document.querySelectorAll(".sr-sh").forEach(z=>{ const t=GM.T[+z.dataset.ti]; z.classList.toggle("pick", !!t&&!t.done&&t.e===GM.pick); }); }
-      else addSticker(d.e, 30+rnd(40), 40+rnd(30)); } }
+      else { const wall=WALLY.includes(d.e); addSticker(d.e, 10+rnd(80), wall?18+rnd(30):66+rnd(20)); } } }
   else if(d.k==="st"){ save(); if(GM.sel!==d.i){ GM.sel=d.i; render(); } }
   else if(d.k==="paint") save();
 }
@@ -5746,6 +5751,8 @@ render = function(){
       const fn={town:vTown, shadow:vShadow, house:vHouse, addroom:vAddRoom, room:vRoom, cpick:vCPick, color:vColor, win:vWin}[GM.scr]||vTown;
       $("#stage").innerHTML = fn();
       if(GM.scr==="town") startTown();
+      /* the zone welcome card belongs to the learning zones; never show it over the games */
+      const noEntry=()=>{ if(view&&view.name==="games"){ const z=document.getElementById("zentry"); if(z) z.remove(); } }; noEntry(); setTimeout(noEntry,80); setTimeout(noEntry,1150);
     }
     keepSpent();
     if(view.name==="parent"){ const host=document.querySelector(".parent"); if(host && !document.getElementById("gm-parent")) host.insertAdjacentHTML("beforeend", parentHTML()); }
